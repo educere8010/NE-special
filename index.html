@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>능률 (오선영) Special Lesson | 에듀케레 영수학원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=EB+Garamond:ital@0;1&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a2744; --navy2:#243456; --gold:#c8a84b; --gold2:#e0c97a;
+  --paper:#fbfaf7; --ink:#1f2530; --line:#e4e0d6; --soft:#6b7280;
+  --green:#2f7d54; --red:#c0392b; --greenbg:#eaf6ef; --redbg:#fbecec;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+.wrap{display:flex;min-height:100vh;}
+
+/* sidebar */
+.sidebar{width:280px;min-width:280px;background:linear-gradient(170deg,var(--navy),var(--navy2));
+  color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 0;}
+.brand{text-align:center;padding:0 24px 22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand .logo{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);letter-spacing:1px;}
+.brand .aca{font-size:18px;font-weight:700;margin-top:8px;color:#fff;}
+.brand .ser{font-size:12.5px;color:var(--gold2);margin-top:10px;font-weight:500;letter-spacing:.3px;}
+.brand .work{font-family:'Playfair Display',serif;font-size:15px;color:#cdd6e6;margin-top:4px;font-style:italic;}
+.navlist{padding:18px 16px;}
+.navlist .nl-title{font-size:11px;color:var(--gold2);letter-spacing:2px;padding:0 8px 10px;font-weight:700;}
+.navbtn{display:block;width:100%;text-align:left;background:transparent;border:none;color:#dfe5f0;
+  font-family:'Noto Sans KR',sans-serif;font-size:14.5px;padding:13px 14px;border-radius:10px;cursor:pointer;
+  margin-bottom:5px;transition:.18s;border-left:3px solid transparent;}
+.navbtn:hover{background:rgba(255,255,255,.07);}
+.navbtn.on{background:rgba(200,168,75,.16);border-left:3px solid var(--gold);color:#fff;font-weight:700;}
+.navbtn .pn{color:var(--gold);font-weight:700;margin-right:8px;}
+.navbtn small{display:block;color:#a9b3c6;font-size:11.5px;margin-top:3px;font-weight:400;}
+.side-foot{padding:18px 24px;border-top:1px solid rgba(255,255,255,.12);margin-top:8px;
+  font-size:11px;color:#9aa4b8;line-height:1.7;}
+
+/* main */
+.main{flex:1;min-width:0;}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 34px;position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;}
+.topbar .tt{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);}
+.topbar .tt b{color:var(--gold);}
+.topbar .tg{font-size:12px;color:var(--soft);}
+.content{padding:30px 34px 80px;max-width:1000px;}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin-bottom:26px;}
+.tab{background:transparent;border:none;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;
+  color:var(--soft);padding:11px 16px;cursor:pointer;border-radius:9px 9px 0 0;transition:.15s;
+  border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tab:hover{color:var(--navy);background:#f3f0e8;}
+.tab.on{color:var(--navy);font-weight:700;border-bottom:3px solid var(--gold);}
+.panel{display:none;animation:fade .3s;}
+.panel.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.phead{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;}
+.phead .pno{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);}
+.phead .ph-t{font-family:'Playfair Display',serif;font-size:23px;color:var(--navy);}
+.phead .ph-s{font-size:13px;color:var(--soft);}
+
+.sec-h{font-size:15px;font-weight:700;color:var(--navy);margin:6px 0 16px;padding-left:12px;
+  border-left:4px solid var(--gold);}
+
+/* full text */
+.fullbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  box-shadow:0 2px 14px rgba(26,39,68,.05);}
+.fullbox p{font-family:'EB Garamond',serif;font-size:17px;line-height:1.85;color:#2a2f3a;margin-bottom:14px;text-align:justify;}
+
+/* sentence analysis */
+.snt{margin-bottom:26px;padding-bottom:24px;border-bottom:1px dashed var(--line);}
+.snt:last-child{border-bottom:none;}
+.snum{display:inline-flex;align-items:center;justify-content:center;font-size:19px;color:var(--gold);
+  font-weight:700;margin-bottom:8px;}
+.enbox{background:#fff;border:1px solid #cccccc;border-left:5px solid var(--navy2);border-radius:8px;
+  padding:14px 18px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.7;color:#222;margin-bottom:12px;}
+.slash{background:#f7f5ef;border-radius:8px;padding:12px 16px;margin-bottom:6px;font-size:14px;color:#3a4252;line-height:1.8;}
+.slash .lab{display:inline-block;font-size:11px;font-weight:700;color:var(--gold);background:#fff;
+  border:1px solid var(--line);border-radius:5px;padding:1px 7px;margin-right:8px;}
+.ko{padding:4px 16px 10px;font-size:14px;color:#444;line-height:1.8;}
+.ko .lab{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:#eef1f6;
+  border-radius:5px;padding:1px 7px;margin-right:8px;}
+.gram{background:#fffaf0;border:1px solid #f0e4c4;border-radius:8px;padding:12px 16px;margin-top:6px;}
+.gram .gi{font-size:13.5px;line-height:1.9;color:#5a4b1f;}
+.gram .gi:not(:last-child){margin-bottom:8px;padding-bottom:8px;border-bottom:1px dotted #ecdfb8;}
+.gram .nm{font-weight:700;color:#7f6000;}
+.gram .ex{display:inline-block;background:#fff2cc;color:#7f6000;border-radius:4px;padding:1px 7px;font-family:'EB Garamond',serif;font-size:14px;}
+.gram .pt{color:#6b5a2a;}
+
+/* words */
+.wtable{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.wrow{display:flex;align-items:flex-start;gap:0;border-bottom:1px solid var(--line);padding:0;}
+.wrow:last-child{border-bottom:none;}
+.wrow:nth-child(even){background:#faf8f3;}
+.wc{padding:13px 14px;font-size:13.5px;}
+.wc.w-word{flex:0 0 27%;}
+.wc.w-word b{font-family:'EB Garamond',serif;font-size:16px;color:var(--navy);background:#e2efda;
+  color:#375623;border-radius:6px;padding:2px 9px;display:inline-block;font-weight:700;}
+.wc.w-mean{flex:1;color:#333;}
+.wc.w-pos{flex:0 0 13%;color:var(--gold);font-weight:700;font-style:italic;font-family:'EB Garamond',serif;}
+.wc.w-deriv{flex:0 0 27%;color:var(--soft);font-size:12.5px;}
+
+/* translation */
+.transbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;
+  font-size:15px;line-height:2;color:#333;text-align:justify;}
+
+/* topic */
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px;}
+.tcard .tk{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gold);margin-bottom:8px;}
+.tcard .tv{font-size:15px;color:var(--ink);line-height:1.8;}
+.flow{display:flex;flex-direction:column;gap:0;}
+.flowstep{display:flex;gap:14px;align-items:flex-start;}
+.flowstep .dot{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Playfair Display',serif;font-size:15px;}
+.flowstep .ftxt{flex:1;font-size:14px;color:#333;padding-top:5px;line-height:1.7;}
+.flowstep .line{width:2px;background:var(--line);margin:2px auto;flex:1;min-height:14px;}
+.flowcol{display:flex;flex-direction:column;align-items:center;}
+
+/* quiz */
+.qz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 2px 10px rgba(26,39,68,.04);}
+.qz .qtype{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--navy2);
+  border-radius:20px;padding:3px 12px;margin-bottom:10px;letter-spacing:.5px;}
+.qz .qtext{font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.7;margin-bottom:14px;white-space:pre-wrap;}
+.choices{display:flex;flex-direction:column;gap:8px;}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;
+  padding:11px 14px;cursor:pointer;transition:.15s;font-size:14px;color:#333;background:#fff;line-height:1.6;}
+.choice:hover{border-color:var(--gold);background:#fffdf6;}
+.choice .ci{flex:0 0 auto;font-weight:700;color:var(--navy);}
+.choice .ctx{flex:1;}
+.choice.correct{border-color:var(--green);background:var(--greenbg);color:#1e5b3b;font-weight:600;}
+.choice.wrong{border-color:var(--red);background:var(--redbg);color:#8e2a20;}
+.choice.locked{cursor:default;}
+.choice .mark{flex:0 0 auto;font-weight:800;display:none;}
+.choice.correct .mark{display:inline;color:var(--green);}
+.choice.wrong .mark{display:inline;color:var(--red);}
+.exp{display:none;margin-top:12px;background:#f3f6fb;border-left:4px solid var(--navy2);border-radius:8px;
+  padding:11px 15px;font-size:13.5px;color:#39435a;line-height:1.7;}
+.exp.show{display:block;}
+.exp b{color:var(--navy);}
+.qfoot{margin-top:12px;}
+.resetb{background:#fff;border:1px solid var(--line);color:var(--soft);font-family:'Noto Sans KR',sans-serif;
+  font-size:12.5px;padding:6px 14px;border-radius:20px;cursor:pointer;transition:.15s;}
+.resetb:hover{border-color:var(--gold);color:var(--navy);}
+
+/* essay */
+.essay{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;}
+.essay .eq{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.7;margin-bottom:8px;}
+.essay .econd{font-size:13px;color:#5a6273;background:#f7f5ef;border-radius:8px;padding:10px 14px;
+  line-height:1.7;margin-bottom:14px;white-space:pre-wrap;}
+.essay textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;
+  font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.9;color:#222;resize:vertical;
+  background:repeating-linear-gradient(#fff,#fff 35px,#f0ede4 35px,#f0ede4 36px);}
+.essay textarea:focus{outline:none;border-color:var(--gold);}
+.ansbtn{margin-top:12px;background:var(--navy);color:var(--gold2);border:none;font-family:'Noto Sans KR',sans-serif;
+  font-size:13px;font-weight:600;padding:9px 18px;border-radius:22px;cursor:pointer;transition:.15s;}
+.ansbtn:hover{background:var(--navy2);}
+.model{display:none;margin-top:12px;background:#eaf6ef;border:1px solid #cfe8d9;border-radius:10px;
+  padding:13px 16px;font-size:13.5px;color:#1e5b3b;line-height:1.8;}
+.model.show{display:block;}
+.model .ml{font-size:11px;font-weight:700;color:var(--green);letter-spacing:.5px;margin-bottom:5px;}
+
+.qz-note{font-size:12.5px;color:var(--soft);background:#f7f5ef;border-radius:8px;padding:10px 14px;margin-bottom:18px;line-height:1.7;}
+
+@media(max-width:860px){
+  .wrap{flex-direction:column;}
+  .sidebar{width:100%;min-width:0;height:auto;position:relative;padding:20px 0;}
+  .sidebar{display:flex;flex-direction:column;}
+  .navlist{display:flex;flex-wrap:wrap;gap:6px;}
+  .navlist .nl-title{width:100%;}
+  .navbtn{width:auto;flex:1 1 45%;}
+  .navbtn small{display:none;}
+  .side-foot{display:none;}
+  .content{padding:22px 16px 60px;}
+  .topbar{padding:14px 16px;}
+  .wc.w-word{flex:0 0 34%;}
+  .wc.w-pos{flex:0 0 16%;}
+  .wc.w-deriv{display:none;}
+  .wrow{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">EDUCERE</div>
+<div class="aca">에듀케레 영수학원</div>
+<div class="ser">능률 (오선영) Special Lesson</div>
+<div class="work">The Open Window &mdash; Saki</div>
+</div>
+<nav class="navlist">
+<div class="nl-title">PASSAGES</div>
+<button class="navbtn on" id="nav0" onclick="goPass(0)"><span class="pn">01</span>낯선 집의 첫 만남<small>The Open Window (1)</small></button>
+<button class="navbtn" id="nav1" onclick="goPass(1)"><span class="pn">02</span>비극의 이야기<small>The Open Window (2)</small></button>
+<button class="navbtn" id="nav2" onclick="goPass(2)"><span class="pn">03</span>그들의 귀환<small>The Open Window (3)</small></button>
+<button class="navbtn" id="nav3" onclick="goPass(3)"><span class="pn">04</span>반전 — 즉석에서 지어낸 이야기<small>The Open Window (4)</small></button>
+</nav>
+<div class="side-foot">에듀케레 영수학원<br>경남 양산시 물금읍<br>Tel. 055-363-8010</div>
+</aside>
+<div class="main">
+<div class="topbar">
+<div class="tt">The Open <b>Window</b></div>
+<div class="tg">에듀케레 영수학원 &middot; 능률 (오선영) Special Lesson</div>
+</div>
+<div class="content">
+<section class="passage on" id="pass0">
+<div class="phead"><span class="pno">01</span><span class="ph-t">The Open Window (1)</span><span class="ph-s">낯선 집의 첫 만남</span></div>
+<div class="tabs">
+<button class="tab on" id="tab-0-0" onclick="showTab(0,0)">전문</button>
+<button class="tab" id="tab-0-1" onclick="showTab(0,1)">문장분석</button>
+<button class="tab" id="tab-0-2" onclick="showTab(0,2)">핵심단어 및 표현</button>
+<button class="tab" id="tab-0-3" onclick="showTab(0,3)">전문해석</button>
+<button class="tab" id="tab-0-4" onclick="showTab(0,4)">주제와 요지</button>
+<button class="tab" id="tab-0-5" onclick="showTab(0,5)">변형문제</button>
+</div>
+<div class="panel on" id="p0-t0">
+<div class="sec-h">① 전문 (Full Text)</div>
+<div class="fullbox">
+<p>“My aunt will be down soon, Mr. Nuttel,” said the very confident 15-year-old girl. “In the meanwhile, you must put up with me.”</p>
+<p>Framton Nuttel tried to say something that would flatter the niece without making it seem like he was focusing on her rather than her aunt, who had yet to come down.</p>
+<p>He doubted whether these formal visits to the homes of total strangers would do much to help cure his nervousness.</p>
+<p>“I know how it will be,” his sister had said when he was preparing to move to this rural area. “You will hide yourself down there and not speak to anyone. Then your nervousness will be worse than ever. I will tell all the people I know there that you’re coming. Some of them, as far as I can remember, were quite nice.”</p>
+<p>Framton wondered whether Mrs. Sappleton, the woman he was now visiting, belonged in the “nice” category.</p>
+<p>“Do you know many of the people around here?” asked the niece when she decided that they had stayed silent for long enough.</p>
+<p>“Hardly anyone,” said Framton. “My sister stayed here four years ago, and she gave me the names of some of the people she wants me to meet.”</p>
+<p>He made the last statement in a tone of distinct regret.</p>
+</div>
+</div>
+<div class="panel" id="p0-t1">
+<div class="sec-h">② 문장분석 (Sentence Analysis)</div>
+<div class="snt">
+<div class="snum">①</div>
+<div class="enbox">“My aunt will be down soon, Mr. Nuttel,” said the very confident 15-year-old girl. “In the meanwhile, you must put up with me.”</div>
+<div class="slash"><span class="lab">직독직해</span>“My aunt will be down soon, / Mr. Nuttel,” / said the very confident 15-year-old girl. / “In the meanwhile, / you must put up with me.”</div>
+<div class="ko"><span class="lab">해석</span>“제 숙모가 곧 내려오실 거예요, / 너틀 씨,” / 라고 매우 자신만만한 15세 소녀가 말했다. / “그동안에는 / 저로 참아 주셔야 해요.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ will be down (구동사 + 미래)</span><br><span class="ex">▶ My aunt will be down soon</span><br><span class="pt">★ be down = 내려오다. will + 동사원형으로 가까운 미래 표현</span></div>
+<div class="gi"><span class="nm">◆ put up with (구동사)</span><br><span class="ex">▶ you must put up with me</span><br><span class="pt">★ put up with = ~을 참다, 견디다. 3단어 구동사를 한 덩어리로 암기</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">②</div>
+<div class="enbox">Framton Nuttel tried to say something that would flatter the niece without making it seem like he was focusing on her rather than her aunt, who had yet to come down.</div>
+<div class="slash"><span class="lab">직독직해</span>Framton Nuttel tried to say something / that would flatter the niece / without making it seem like / he was focusing on her / rather than her aunt, / who had yet to come down.</div>
+<div class="ko"><span class="lab">해석</span>프램튼 너틀은 무언가를 말하려 애썼다 / 그 조카를 기분 좋게 할 / ~처럼 보이게 만들지 않으면서 / 그가 그녀에게 집중하고 있는 것 / 그녀의 숙모보다 오히려 / (그런데) 그 숙모는 아직 내려오지 않은 상태였다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 관계대명사 that (주격)</span><br><span class="ex">▶ something that would flatter the niece</span><br><span class="pt">★ 선행사 something을 수식하는 주격 관계대명사. that 뒤 동사 would flatter</span></div>
+<div class="gi"><span class="nm">◆ without -ing (전치사 + 동명사)</span><br><span class="ex">▶ without making it seem like</span><br><span class="pt">★ without + 동명사 = ~하지 않으면서. make + 목적어 + 동사원형(seem) 5형식</span></div>
+<div class="gi"><span class="nm">◆ have yet to + 동사원형</span><br><span class="ex">▶ her aunt, who had yet to come down</span><br><span class="pt">★ have yet to V = 아직 ~하지 않았다. 계속적 용법 관계대명사 who와 결합</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">③</div>
+<div class="enbox">He doubted whether these formal visits to the homes of total strangers would do much to help cure his nervousness.</div>
+<div class="slash"><span class="lab">직독직해</span>He doubted / whether these formal visits / to the homes of total strangers / would do much / to help cure his nervousness.</div>
+<div class="ko"><span class="lab">해석</span>그는 의심했다 / 이런 형식적인 방문이 ~인지 / 완전히 낯선 사람들의 집으로의 / 큰 도움이 될지 / 그의 긴장을 치료하는 데.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ whether 명사절 (~인지 아닌지)</span><br><span class="ex">▶ doubted whether these formal visits would do much</span><br><span class="pt">★ doubt + whether절. 동사 doubt의 목적어 역할을 하는 명사절</span></div>
+<div class="gi"><span class="nm">◆ help (to) cure (준사역)</span><br><span class="ex">▶ to help cure his nervousness</span><br><span class="pt">★ help + (to) 동사원형. help 뒤 원형부정사/to부정사 모두 가능</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">④</div>
+<div class="enbox">“I know how it will be,” his sister had said when he was preparing to move to this rural area. “You will hide yourself down there and not speak to anyone. Then your nervousness will be worse than ever. I will tell all the people I know there that you’re coming. Some of them, as far as I can remember, were quite nice.”</div>
+<div class="slash"><span class="lab">직독직해</span>“I know how it will be,” / his sister had said / when he was preparing to move / to this rural area. / “You will hide yourself down there / and not speak to anyone. / Then your nervousness will be worse than ever. / I will tell all the people I know there / that you’re coming. / Some of them, / as far as I can remember, / were quite nice.”</div>
+<div class="ko"><span class="lab">해석</span>“어떻게 될지 나는 알아,” / 그의 누이는 말했었다 / 그가 이사 갈 준비를 하던 때에 / 이 시골 지역으로. / “너는 거기서 틀어박혀 있을 거야 / 그리고 아무하고도 말하지 않을 거야. / 그러면 네 긴장은 그 어느 때보다 심해지겠지. / 내가 거기 아는 사람 모두에게 말해 둘게 / 네가 간다고. / 그들 중 일부는, / 내 기억이 맞다면, / 꽤 괜찮은 사람들이었어.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 과거완료 had said (대과거)</span><br><span class="ex">▶ his sister had said</span><br><span class="pt">★ 이야기 시점(과거)보다 더 이전 사건. had + p.p.로 시간 순서 구분</span></div>
+<div class="gi"><span class="nm">◆ 비교급 강조 worse than ever</span><br><span class="ex">▶ worse than ever</span><br><span class="pt">★ than ever = 그 어느 때보다. 비교급을 강조하는 표현</span></div>
+<div class="gi"><span class="nm">◆ 관계대명사 목적격 생략</span><br><span class="ex">▶ all the people (whom) I know there</span><br><span class="pt">★ people 뒤 목적격 관계대명사 생략. I know의 목적어 자리</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑤</div>
+<div class="enbox">Framton wondered whether Mrs. Sappleton, the woman he was now visiting, belonged in the “nice” category.</div>
+<div class="slash"><span class="lab">직독직해</span>Framton wondered / whether Mrs. Sappleton, / the woman he was now visiting, / belonged in the “nice” category.</div>
+<div class="ko"><span class="lab">해석</span>프램튼은 궁금했다 / 새플턴 부인이 ~인지 / 그가 지금 방문하고 있는 그 여인 / “괜찮은” 부류에 속하는지를.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 동격 명사구 (콤마 삽입)</span><br><span class="ex">▶ Mrs. Sappleton, the woman he was now visiting,</span><br><span class="pt">★ 콤마로 묶인 the woman ~ 이 Mrs. Sappleton을 보충 설명하는 동격</span></div>
+<div class="gi"><span class="nm">◆ whether 명사절</span><br><span class="ex">▶ wondered whether ... belonged</span><br><span class="pt">★ wonder의 목적어 명사절. 주어 Mrs. Sappleton, 동사 belonged</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑥</div>
+<div class="enbox">“Do you know many of the people around here?” asked the niece when she decided that they had stayed silent for long enough.</div>
+<div class="slash"><span class="lab">직독직해</span>“Do you know many of the people / around here?” / asked the niece / when she decided / that they had stayed silent / for long enough.</div>
+<div class="ko"><span class="lab">해석</span>“이 근처 사람들을 많이 아시나요?” / 라고 그 조카가 물었다 / 그녀가 판단했을 때 / 그들이 침묵을 지켜 왔다고 / 충분히 오래.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 도치 (인용문 뒤 asked + 주어)</span><br><span class="ex">▶ asked the niece</span><br><span class="pt">★ 직접 인용문 뒤에서 동사+주어 도치. asked the niece = the niece asked</span></div>
+<div class="gi"><span class="nm">◆ 과거완료 had stayed (계속)</span><br><span class="ex">▶ they had stayed silent for long enough</span><br><span class="pt">★ 판단한 과거 시점까지 침묵이 계속되어 온 상태를 과거완료로 표현</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑦</div>
+<div class="enbox">“Hardly anyone,” said Framton. “My sister stayed here four years ago, and she gave me the names of some of the people she wants me to meet.”</div>
+<div class="slash"><span class="lab">직독직해</span>“Hardly anyone,” / said Framton. / “My sister stayed here four years ago, / and she gave me the names / of some of the people / she wants me to meet.”</div>
+<div class="ko"><span class="lab">해석</span>“거의 아무도 (몰라요),” / 프램튼이 말했다. / “제 누이가 4년 전 여기 머물렀고, / 그녀가 제게 이름들을 줬어요 / 몇몇 사람들의 / 그녀가 제가 만나기를 바라는.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 준부정어 hardly</span><br><span class="ex">▶ Hardly anyone</span><br><span class="pt">★ hardly = 거의 ~않다. 그 자체로 부정의 의미를 지님(not 불필요)</span></div>
+<div class="gi"><span class="nm">◆ want + 목적어 + to부정사 (5형식)</span><br><span class="ex">▶ she wants me to meet</span><br><span class="pt">★ want O to V = O가 ~하기를 원하다. the people을 수식하는 목적격 관계대명사절(생략)</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑧</div>
+<div class="enbox">He made the last statement in a tone of distinct regret.</div>
+<div class="slash"><span class="lab">직독직해</span>He made the last statement / in a tone / of distinct regret.</div>
+<div class="ko"><span class="lab">해석</span>그는 그 마지막 말을 했다 / 어조로 / 뚜렷한 아쉬움의.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ make a statement (관용 표현)</span><br><span class="ex">▶ made the last statement</span><br><span class="pt">★ make + 명사 = ~을 하다. make a statement = 말을 하다, 진술하다</span></div>
+<div class="gi"><span class="nm">◆ 전치사 of (동격/소유)</span><br><span class="ex">▶ a tone of distinct regret</span><br><span class="pt">★ a tone of regret = 아쉬움의 어조. of로 성질을 한정</span></div>
+</div>
+</div>
+</div>
+<div class="panel" id="p0-t2">
+<div class="sec-h">③ 핵심단어 및 표현 (Key Words &amp; Expressions)</div>
+<div class="wtable">
+<div class="wrow"><div class="wc w-word"><b>confident</b></div><div class="wc w-mean">자신만만한, 확신하는</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">confidence (n.), confidently (adv.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>put up with</b></div><div class="wc w-mean">~을 참다, 견디다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>flatter</b></div><div class="wc w-mean">아첨하다, 기분 좋게 하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">flattery (n.), flattering (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>niece</b></div><div class="wc w-mean">조카(딸)</div><div class="wc w-pos">n.</div><div class="wc w-deriv">nephew (n., 남자 조카)</div></div>
+<div class="wrow"><div class="wc w-word"><b>doubt</b></div><div class="wc w-mean">의심하다, 확신하지 못하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">doubtful (adj.), doubtless (adv.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>formal</b></div><div class="wc w-mean">형식적인, 격식 차린</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">formality (n.), formally (adv.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>cure</b></div><div class="wc w-mean">치료하다; 치료법</div><div class="wc w-pos">v./n.</div><div class="wc w-deriv">curable (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>nervousness</b></div><div class="wc w-mean">긴장, 신경과민</div><div class="wc w-pos">n.</div><div class="wc w-deriv">nervous (adj.), nerve (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>rural</b></div><div class="wc w-mean">시골의, 지방의</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">— (↔ urban 도시의)</div></div>
+<div class="wrow"><div class="wc w-word"><b>hide oneself</b></div><div class="wc w-mean">숨다, 틀어박히다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">hidden (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>belong in</b></div><div class="wc w-mean">~에 속하다, ~에 어울리다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">belonging (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>category</b></div><div class="wc w-mean">부류, 범주</div><div class="wc w-pos">n.</div><div class="wc w-deriv">categorize (v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>hardly</b></div><div class="wc w-mean">거의 ~않다</div><div class="wc w-pos">adv.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>distinct</b></div><div class="wc w-mean">뚜렷한, 분명한</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">distinction (n.), distinctly (adv.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>regret</b></div><div class="wc w-mean">아쉬움, 후회; 후회하다</div><div class="wc w-pos">n./v.</div><div class="wc w-deriv">regretful (adj.), regrettable (adj.)</div></div>
+</div>
+</div>
+<div class="panel" id="p0-t3">
+<div class="sec-h">④ 전문해석 (Translation)</div>
+<div class="transbox">“제 숙모가 곧 내려오실 거예요, 너틀 씨”라고 매우 자신만만한 15세 소녀가 말했다. “그동안은 저로 참아 주셔야 해요.” 프램튼 너틀은 아직 내려오지 않은 숙모보다 조카에게 더 신경 쓰는 것처럼 보이지 않으면서도 조카의 기분을 맞춰 줄 만한 말을 하려고 애썼다. 그는 이렇게 낯선 사람들의 집을 형식적으로 방문하는 일이 자신의 긴장을 치료하는 데 과연 큰 도움이 될지 의심스러웠다. “어떻게 될지 다 알아”라고 그의 누이는 그가 이 시골로 이사 갈 준비를 할 때 말했었다. “너는 거기 틀어박혀서 아무와도 말을 안 할 거고, 그러면 긴장은 더 심해지겠지. 내가 거기 아는 사람들한테 네가 간다고 다 일러둘게. 내 기억으로는 그중 몇몇은 꽤 괜찮은 사람들이었어.” 프램튼은 지금 자신이 방문하고 있는 새플턴 부인이 그 “괜찮은” 부류에 속하는 사람일지 궁금했다. “이 근처 사람들을 많이 아시나요?” 충분히 오래 침묵이 흘렀다고 판단한 조카가 물었다. “거의 아무도 몰라요”라고 프램튼이 말했다. “제 누이가 4년 전에 여기 머물렀는데, 제가 만나 봤으면 하는 사람들의 이름을 몇 개 줬어요.” 그는 이 마지막 말을 뚜렷한 아쉬움이 묻어나는 어조로 했다.</div>
+</div>
+<div class="panel" id="p0-t4">
+<div class="sec-h">⑤ 주제와 요지 (Theme &amp; Main Idea)</div>
+<div class="tcard"><div class="tk">주제 (TOPIC)</div><div class="tv">낯선 시골집을 방문한 신경과민의 남자와 자신만만한 소녀의 첫 만남</div></div>
+<div class="tcard"><div class="tk">요지 (MAIN IDEA)</div><div class="tv">긴장 완화를 위해 시골로 온 프램튼 너틀은 누이의 소개로 새플턴 부인의 집을 형식적으로 방문하지만, 정작 그 집 사람들에 대해 아는 것이 거의 없는 상태에서 조카 소녀와 어색한 대화를 나눈다.</div></div>
+<div class="tcard"><div class="tk">구조 흐름 (STRUCTURE)</div><div class="flow">
+<div class="flowstep"><div class="flowcol"><div class="dot">1</div><div class="line"></div></div><div class="ftxt">도입: 자신만만한 조카가 숙모가 곧 내려온다며 프램튼을 맞이함</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">2</div><div class="line"></div></div><div class="ftxt">전개: 프램튼이 형식적 방문의 효과를 의심하고, 누이의 당부를 회상함</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">3</div></div><div class="ftxt">마무리: 조카가 아는 사람이 있는지 묻자, 프램튼은 거의 모른다고 아쉬운 듯 답함</div></div>
+</div></div>
+</div>
+<div class="panel" id="p0-t5">
+<div class="sec-h">⑥ 변형문제 (Practice)</div>
+<div class="qz-note">▶ 각 선지를 클릭하면 정답/오답과 해설이 바로 표시됩니다. &#39;↺ 다시풀기&#39;로 초기화할 수 있어요.</div>
+<div class="qz" id="qz-0-0">
+<div class="qtype">주제 추론</div>
+<div class="qtext">1. 윗글의 주제로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,0,0)"><span class="ci">①</span><span class="ctx">시골 생활이 신경과민 치료에 미치는 효과</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,0,0)"><span class="ci">②</span><span class="ctx">낯선 집을 방문한 신경과민 남자와 조카의 어색한 첫 대면</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,0)"><span class="ci">③</span><span class="ctx">누이가 남동생에게 베푼 헌신적인 보살핌</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,0)"><span class="ci">④</span><span class="ctx">사교 모임에서 첫인상을 좋게 남기는 방법</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,0)"><span class="ci">⑤</span><span class="ctx">시골 마을 주민들 사이의 끈끈한 유대 관계</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-0-0"><b>해설</b> &middot; 프램튼이 낯선 새플턴 부인 집을 방문해 조카와 어색하게 대화하는 도입 장면이 핵심이다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(0,0)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-0-1">
+<div class="qtype">내용 일치</div>
+<div class="qtext">2. 윗글의 내용과 일치하는 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,0,1)"><span class="ci">①</span><span class="ctx">프램튼은 새플턴 부인과 오래전부터 알던 사이이다.</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,0,1)"><span class="ci">②</span><span class="ctx">프램튼은 긴장을 줄이려고 시골로 거처를 옮겼다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,1)"><span class="ci">③</span><span class="ctx">조카는 프램튼을 보자마자 활발하게 말을 걸었다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,1)"><span class="ci">④</span><span class="ctx">누이는 시골 사람들이 모두 무례하다고 경고했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,1)"><span class="ci">⑤</span><span class="ctx">새플턴 부인은 프램튼이 도착하자마자 곧장 내려왔다.</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-0-1"><b>해설</b> &middot; 프램튼은 신경과민을 완화하려고 시골로 이주했고 그 일환으로 방문했다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(0,1)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-0-2">
+<div class="qtype">어법</div>
+<div class="qtext">3. 다음 중 어법상 틀린 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,0,2)"><span class="ci">①</span><span class="ctx">you must put up with me</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,2)"><span class="ci">②</span><span class="ctx">something that would flatter the niece</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,2)"><span class="ci">③</span><span class="ctx">He doubted whether these formal visits would do much</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,0,2)"><span class="ci">④</span><span class="ctx">her aunt, who had yet to came down</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,2)"><span class="ci">⑤</span><span class="ctx">all the people I know there</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-0-2"><b>해설</b> &middot; have yet to 뒤에는 동사원형이 와야 하므로 came → come 이 옳다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(0,2)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-0-3">
+<div class="qtype">지칭 추론</div>
+<div class="qtext">4. 밑줄 친 the “nice” category 가 의미하는 바로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,0,3)"><span class="ci">①</span><span class="ctx">프램튼이 직접 사귄 친한 친구들</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,0,3)"><span class="ci">②</span><span class="ctx">누이가 괜찮다고 기억한 시골 지인들의 부류</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,3)"><span class="ci">③</span><span class="ctx">조카가 좋아하는 사람들의 명단</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,3)"><span class="ci">④</span><span class="ctx">의사가 추천한 사교 모임</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,3)"><span class="ci">⑤</span><span class="ctx">새플턴 부인이 초대한 손님들</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-0-3"><b>해설</b> &middot; 누이가 ‘꽤 괜찮은 사람들’이라 기억한 지인들을 가리키며, 부인이 거기 속할지 궁금해한다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(0,3)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-0-4">
+<div class="qtype">심경/분위기</div>
+<div class="qtext">5. 윗글에 드러난 Framton의 심경으로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,0,4)"><span class="ci">①</span><span class="ctx">excited and joyful</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,0,4)"><span class="ci">②</span><span class="ctx">uneasy and reluctant</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,4)"><span class="ci">③</span><span class="ctx">proud and confident</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,4)"><span class="ci">④</span><span class="ctx">grateful and relieved</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,0,4)"><span class="ci">⑤</span><span class="ctx">angry and resentful</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-0-4"><b>해설</b> &middot; 낯선 방문을 의심하고 아쉬운 어조로 답하는 데서 불편하고 내키지 않는 심경이 드러난다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(0,4)">↺ 다시풀기</button></div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 1] 다음은 윗글의 핵심 내용을 한 문장으로 요약한 것이다. 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+<div class="econd">조건: 각 빈칸은 본문에 등장한 단어를 그대로 활용할 것.<br><br>Framton, who moved to the countryside to cure his (A) ______, makes a (B) ______ visit to a stranger’s house but knows almost no one there.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-0-0')">✨ 모범답안 보기</button>
+<div class="model" id="m-0-0"><div class="ml">모범답안</div>(A) nervousness  (B) formal</div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 2] 프램튼이 시골로 이사 온 이유를 우리말로 서술하시오.</div>
+<div class="econd">조건: 본문 내용에 근거하여 한 문장으로 완성할 것.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-0-1')">✨ 모범답안 보기</button>
+<div class="model" id="m-0-1"><div class="ml">모범답안</div>신경과민(긴장)을 치료하고 완화하기 위해서 시골 지역으로 이사 왔다.</div>
+</div>
+</div>
+</section>
+<section class="passage" id="pass1">
+<div class="phead"><span class="pno">02</span><span class="ph-t">The Open Window (2)</span><span class="ph-s">비극의 이야기</span></div>
+<div class="tabs">
+<button class="tab on" id="tab-1-0" onclick="showTab(1,0)">전문</button>
+<button class="tab" id="tab-1-1" onclick="showTab(1,1)">문장분석</button>
+<button class="tab" id="tab-1-2" onclick="showTab(1,2)">핵심단어 및 표현</button>
+<button class="tab" id="tab-1-3" onclick="showTab(1,3)">전문해석</button>
+<button class="tab" id="tab-1-4" onclick="showTab(1,4)">주제와 요지</button>
+<button class="tab" id="tab-1-5" onclick="showTab(1,5)">변형문제</button>
+</div>
+<div class="panel on" id="p1-t0">
+<div class="sec-h">① 전문 (Full Text)</div>
+<div class="fullbox">
+<p>“Then you know practically nothing about my aunt?” asked the confident young lady.</p>
+<p>“Only her name and address,” admitted Framton. He was wondering whether Mrs. Sappleton was married or widowed. Something undefinable about the room suggested that a man lived there.</p>
+<p>“A great tragedy happened just three years ago,” said the girl. “It was after your sister left.”</p>
+<p>“A tragedy?” asked Framton. Somehow, tragedies seemed out of place in such a calm and peaceful countryside.</p>
+<p>“You may wonder why we have left that window wide open on an October afternoon,” said the niece, pointing to a French window that opened onto a lawn.</p>
+<p>“Well, it is quite warm for this time of the year,” said Framton. “But does that window have anything to do with the tragedy?”</p>
+<p>“Three years ago today, her husband and her two younger brothers went off on a hunting trip through that window. They never came back. While crossing the woods to their favorite hunting spot, they fell into a swamp. It had been very wet and muddy that summer, you know. Places that had been safe in other years suddenly became dangerous. Their bodies were never found. That was the worst part of this story.”</p>
+<p>Here the girl’s voice lost its confident tone and began to tremble. “My poor aunt still thinks that they will come back someday, along with the little brown dog that was lost with them, walking in through that window just as they used to do. That is why the window is kept open every day until sunset. My aunt often told me how they left. Her husband had his white waterproof coat over his arm, and Ronnie, her youngest brother, was singing ‘Bertie, why do you bound?’ as he always did to tease her, because she said it got on her nerves. Sometimes on still, quiet evenings like this, I almost get a creepy feeling that they will all walk in through that window—”</p>
+<p>She stopped speaking suddenly and shook a little. Framton was relieved when the aunt rushed into the room and apologized for being late.</p>
+</div>
+</div>
+<div class="panel" id="p1-t1">
+<div class="sec-h">② 문장분석 (Sentence Analysis)</div>
+<div class="snt">
+<div class="snum">①</div>
+<div class="enbox">“Then you know practically nothing about my aunt?” asked the confident young lady.</div>
+<div class="slash"><span class="lab">직독직해</span>“Then you know practically nothing / about my aunt?” / asked the confident young lady.</div>
+<div class="ko"><span class="lab">해석</span>“그럼 사실상 아무것도 모르시는 거네요 / 제 숙모에 대해서?” / 라고 자신만만한 젊은 여인이 물었다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 부정어 nothing + 부사 practically</span><br><span class="ex">▶ know practically nothing</span><br><span class="pt">★ practically = 사실상, 거의. nothing을 강조하여 ‘거의 아무것도 ~않다’</span></div>
+<div class="gi"><span class="nm">◆ 인용문 뒤 도치</span><br><span class="ex">▶ asked the confident young lady</span><br><span class="pt">★ 직접 인용 뒤 동사+주어 어순. = the confident young lady asked</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">②</div>
+<div class="enbox">“Only her name and address,” admitted Framton. He was wondering whether Mrs. Sappleton was married or widowed. Something undefinable about the room suggested that a man lived there.</div>
+<div class="slash"><span class="lab">직독직해</span>“Only her name and address,” / admitted Framton. / He was wondering / whether Mrs. Sappleton was married or widowed. / Something undefinable / about the room / suggested / that a man lived there.</div>
+<div class="ko"><span class="lab">해석</span>“이름과 주소뿐이에요,” / 프램튼이 인정했다. / 그는 궁금해하고 있었다 / 새플턴 부인이 기혼인지 미망인인지. / 무언가 형언할 수 없는 것이 / 그 방에 대한 / 시사했다 / 한 남자가 거기 산다는 것을.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ whether A or B (~인지 B인지)</span><br><span class="ex">▶ whether ... was married or widowed</span><br><span class="pt">★ wonder의 목적어 명사절. or로 두 가능성을 병렬</span></div>
+<div class="gi"><span class="nm">◆ suggest that + 절 (시사하다)</span><br><span class="ex">▶ suggested that a man lived there</span><br><span class="pt">★ 여기서 suggest는 ‘제안’이 아닌 ‘시사/암시’이므로 that절에 직설법 동사(lived)</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">③</div>
+<div class="enbox">“A great tragedy happened just three years ago,” said the girl. “It was after your sister left.”</div>
+<div class="slash"><span class="lab">직독직해</span>“A great tragedy happened / just three years ago,” / said the girl. / “It was / after your sister left.”</div>
+<div class="ko"><span class="lab">해석</span>“큰 비극이 일어났어요 / 바로 3년 전에,” / 라고 소녀가 말했다. / “그건 (일이었어요) / 당신 누이가 떠난 후의.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 자동사 happen</span><br><span class="ex">▶ A great tragedy happened</span><br><span class="pt">★ happen은 목적어를 취하지 않는 자동사(수동태 불가). ‘(일이) 일어나다’</span></div>
+<div class="gi"><span class="nm">◆ 접속사 after (시간)</span><br><span class="ex">▶ after your sister left</span><br><span class="pt">★ after + 주어 + 동사. 시간의 부사절을 이끎</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">④</div>
+<div class="enbox">“A tragedy?” asked Framton. Somehow, tragedies seemed out of place in such a calm and peaceful countryside.</div>
+<div class="slash"><span class="lab">직독직해</span>“A tragedy?” / asked Framton. / Somehow, / tragedies seemed out of place / in such a calm and peaceful countryside.</div>
+<div class="ko"><span class="lab">해석</span>“비극이요?” / 프램튼이 물었다. / 어쩐지 / 비극이라는 것이 어울리지 않아 보였다 / 이토록 고요하고 평화로운 시골에는.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ seem + 형용사 (~해 보이다)</span><br><span class="ex">▶ tragedies seemed out of place</span><br><span class="pt">★ 2형식 seem + 보어. out of place = 어울리지 않는, 부적절한</span></div>
+<div class="gi"><span class="nm">◆ such a + 형용사 + 명사</span><br><span class="ex">▶ such a calm and peaceful countryside</span><br><span class="pt">★ such + a + 형용사 + 명사 어순. ‘그토록 ~한’ 강조</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑤</div>
+<div class="enbox">“You may wonder why we have left that window wide open on an October afternoon,” said the niece, pointing to a French window that opened onto a lawn.</div>
+<div class="slash"><span class="lab">직독직해</span>“You may wonder / why we have left that window wide open / on an October afternoon,” / said the niece, / pointing to a French window / that opened onto a lawn.</div>
+<div class="ko"><span class="lab">해석</span>“당신은 궁금하실 거예요 / 왜 우리가 저 창문을 활짝 열어 둔 채로 두는지 / 10월 오후에,” / 라고 조카가 말했다, / 프랑스식 창문을 가리키며 / 잔디밭으로 향해 열리는.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 의문사 why 명사절</span><br><span class="ex">▶ wonder why we have left ...</span><br><span class="pt">★ wonder의 목적어. ‘왜 ~하는지’. why + 주어 + 동사 어순</span></div>
+<div class="gi"><span class="nm">◆ leave + O + 형용사 (5형식)</span><br><span class="ex">▶ left that window wide open</span><br><span class="pt">★ leave O 형용사 = O를 ~한 상태로 두다. wide는 open을 강조하는 부사</span></div>
+<div class="gi"><span class="nm">◆ 분사구문 (동시동작)</span><br><span class="ex">▶ pointing to a French window</span><br><span class="pt">★ 주절과 동시에 일어나는 동작을 -ing 분사구문으로 표현</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑥</div>
+<div class="enbox">“Well, it is quite warm for this time of the year,” said Framton. “But does that window have anything to do with the tragedy?”</div>
+<div class="slash"><span class="lab">직독직해</span>“Well, it is quite warm / for this time of the year,” / said Framton. / “But does that window / have anything to do with the tragedy?”</div>
+<div class="ko"><span class="lab">해석</span>“글쎄요, 꽤 따뜻하네요 / 이맘때치고는,” / 프램튼이 말했다. / “그런데 저 창문이 / 그 비극과 무슨 관련이 있나요?”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 비인칭 주어 it</span><br><span class="ex">▶ it is quite warm</span><br><span class="pt">★ 날씨를 나타내는 비인칭 주어 it. 해석하지 않음</span></div>
+<div class="gi"><span class="nm">◆ have to do with (관용)</span><br><span class="ex">▶ have anything to do with the tragedy</span><br><span class="pt">★ have something/anything to do with = ~와 관련이 있다</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑦</div>
+<div class="enbox">“Three years ago today, her husband and her two younger brothers went off on a hunting trip through that window. They never came back. While crossing the woods to their favorite hunting spot, they fell into a swamp. It had been very wet and muddy that summer, you know. Places that had been safe in other years suddenly became dangerous. Their bodies were never found. That was the worst part of this story.”</div>
+<div class="slash"><span class="lab">직독직해</span>“Three years ago today, / her husband and her two younger brothers / went off on a hunting trip / through that window. / They never came back. / While crossing the woods / to their favorite hunting spot, / they fell into a swamp. / It had been very wet and muddy / that summer, you know. / Places that had been safe in other years / suddenly became dangerous. / Their bodies were never found. / That was the worst part of this story.”</div>
+<div class="ko"><span class="lab">해석</span>“3년 전 오늘, / 그녀의 남편과 두 남동생이 / 사냥하러 떠났어요 / 저 창문을 통해. / 그들은 결코 돌아오지 않았어요. / 숲을 가로지르던 중 / 그들이 가장 좋아하는 사냥터로 가려고 / 그들은 늪에 빠졌어요. / 매우 축축하고 진흙투성이였거든요 / 그해 여름이, 아시겠지만. / 다른 해에는 안전했던 곳들이 / 갑자기 위험해졌죠. / 그들의 시신은 끝내 발견되지 않았어요. / 그게 이 이야기의 가장 끔찍한 부분이었죠.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ go off (구동사)</span><br><span class="ex">▶ went off on a hunting trip</span><br><span class="pt">★ go off = 떠나다, 출발하다. on a trip과 결합해 ‘여행을 떠나다’</span></div>
+<div class="gi"><span class="nm">◆ 분사구문 while + -ing</span><br><span class="ex">▶ While crossing the woods</span><br><span class="pt">★ 접속사를 남긴 분사구문. = While they were crossing the woods</span></div>
+<div class="gi"><span class="nm">◆ 과거완료 had been (대과거)</span><br><span class="ex">▶ Places that had been safe in other years</span><br><span class="pt">★ 이야기 시점보다 이전 상태를 과거완료로. ‘(전에) 안전했던’</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑧</div>
+<div class="enbox">Here the girl’s voice lost its confident tone and began to tremble. “My poor aunt still thinks that they will come back someday, along with the little brown dog that was lost with them, walking in through that window just as they used to do. That is why the window is kept open every day until sunset. My aunt often told me how they left. Her husband had his white waterproof coat over his arm, and Ronnie, her youngest brother, was singing ‘Bertie, why do you bound?’ as he always did to tease her, because she said it got on her nerves. Sometimes on still, quiet evenings like this, I almost get a creepy feeling that they will all walk in through that window—”</div>
+<div class="slash"><span class="lab">직독직해</span>Here the girl’s voice / lost its confident tone / and began to tremble. / “My poor aunt still thinks / that they will come back someday, / along with the little brown dog / that was lost with them, / walking in through that window / just as they used to do. / That is why the window is kept open / every day until sunset. / My aunt often told me / how they left. / Her husband had his white waterproof coat / over his arm, / and Ronnie, her youngest brother, / was singing ‘Bertie, why do you bound?’ / as he always did / to tease her, / because she said / it got on her nerves. / Sometimes on still, quiet evenings like this, / I almost get a creepy feeling / that they will all walk in through that window—”</div>
+<div class="ko"><span class="lab">해석</span>이때 소녀의 목소리가 / 자신만만한 어조를 잃고 / 떨리기 시작했다. / “제 가엾은 숙모는 여전히 생각하세요 / 그들이 언젠가 돌아올 거라고, / 작은 갈색 개와 함께 / 그들과 함께 잃어버린 / 저 창문을 통해 걸어 들어오면서 / 그들이 늘 그러던 것처럼. / 그래서 창문이 열린 채로 유지되는 거예요 / 매일 해 질 녘까지. / 숙모는 제게 자주 말씀하셨어요 / 그들이 어떻게 떠났는지를. / 남편분은 흰 방수 코트를 걸치고 있었고 / 팔에, / 그리고 막내 남동생 로니는 / ‘버티, 왜 그렇게 뛰어다니니?’를 부르고 있었어요 / 그가 늘 그러듯 / 숙모를 놀리려고, / 왜냐하면 숙모가 말했거든요 / 그게 신경에 거슬린다고. / 가끔 이런 고요하고 조용한 저녁이면, / 저는 거의 으스스한 느낌이 들어요 / 그들 모두가 저 창문을 통해 걸어 들어올 것 같은—”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 관계대명사 계속/제한 + 분사구문</span><br><span class="ex">▶ the little brown dog that was lost ..., walking in</span><br><span class="pt">★ that절이 dog 수식, walking은 they를 의미상 주어로 한 분사구문</span></div>
+<div class="gi"><span class="nm">◆ That is why ~ (그래서 ~하다)</span><br><span class="ex">▶ That is why the window is kept open</span><br><span class="pt">★ That is why + 결과. ‘그것이 ~한 이유다’ = ‘그래서 ~하다’. 수동태 is kept</span></div>
+<div class="gi"><span class="nm">◆ used to + 동사원형 (과거의 습관)</span><br><span class="ex">▶ just as they used to do</span><br><span class="pt">★ used to V = (전에) ~하곤 했다. 현재는 하지 않는 과거 반복 동작</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑨</div>
+<div class="enbox">She stopped speaking suddenly and shook a little. Framton was relieved when the aunt rushed into the room and apologized for being late.</div>
+<div class="slash"><span class="lab">직독직해</span>She stopped speaking suddenly / and shook a little. / Framton was relieved / when the aunt rushed into the room / and apologized / for being late.</div>
+<div class="ko"><span class="lab">해석</span>그녀는 갑자기 말을 멈췄고 / 약간 몸을 떨었다. / 프램튼은 안도했다 / 숙모가 방으로 급히 들어와 / 사과했을 때 / 늦은 것에 대해.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ stop -ing (~하던 것을 멈추다)</span><br><span class="ex">▶ stopped speaking suddenly</span><br><span class="pt">★ stop + 동명사 = ~을 그만두다. (stop to V ‘~하기 위해 멈추다’와 구분)</span></div>
+<div class="gi"><span class="nm">◆ apologize for -ing</span><br><span class="ex">▶ apologized for being late</span><br><span class="pt">★ apologize for + 명사/동명사 = ~에 대해 사과하다. 전치사 for 뒤 동명사</span></div>
+</div>
+</div>
+</div>
+<div class="panel" id="p1-t2">
+<div class="sec-h">③ 핵심단어 및 표현 (Key Words &amp; Expressions)</div>
+<div class="wtable">
+<div class="wrow"><div class="wc w-word"><b>practically</b></div><div class="wc w-mean">사실상, 거의</div><div class="wc w-pos">adv.</div><div class="wc w-deriv">practical (adj.), practice (n./v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>admit</b></div><div class="wc w-mean">인정하다, 시인하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">admission (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>widowed</b></div><div class="wc w-mean">배우자를 잃은</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">widow (n., 미망인)</div></div>
+<div class="wrow"><div class="wc w-word"><b>undefinable</b></div><div class="wc w-mean">형언할 수 없는</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">define (v.), definition (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>suggest</b></div><div class="wc w-mean">시사하다, 암시하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">suggestion (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>tragedy</b></div><div class="wc w-mean">비극, 참사</div><div class="wc w-pos">n.</div><div class="wc w-deriv">tragic (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>out of place</b></div><div class="wc w-mean">어울리지 않는, 부적절한</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>go off</b></div><div class="wc w-mean">떠나다, 출발하다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>swamp</b></div><div class="wc w-mean">늪, 습지</div><div class="wc w-pos">n.</div><div class="wc w-deriv">swampy (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>muddy</b></div><div class="wc w-mean">진흙투성이의</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">mud (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>tremble</b></div><div class="wc w-mean">떨다, 떨리다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">trembling (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>waterproof</b></div><div class="wc w-mean">방수의</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>tease</b></div><div class="wc w-mean">놀리다, 괴롭히다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">teasing (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>get on one’s nerves</b></div><div class="wc w-mean">신경에 거슬리다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">nerve (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>creepy</b></div><div class="wc w-mean">으스스한, 오싹한</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">creep (v.)</div></div>
+</div>
+</div>
+<div class="panel" id="p1-t3">
+<div class="sec-h">④ 전문해석 (Translation)</div>
+<div class="transbox">“그럼 제 숙모에 대해 사실상 아무것도 모르시는 거네요?”라고 자신만만한 젊은 아가씨가 물었다. “이름과 주소만 알아요”라고 프램튼이 인정했다. 그는 새플턴 부인이 기혼인지 미망인인지 궁금했다. 방 안의 무언가 형언하기 어려운 분위기가 그곳에 한 남자가 살고 있음을 암시했다. “꼭 3년 전에 큰 비극이 일어났어요”라고 소녀가 말했다. “당신 누이가 떠난 뒤의 일이었죠.” “비극이요?” 프램튼이 물었다. 어쩐지 이토록 고요하고 평화로운 시골에는 비극이 어울리지 않는 것 같았다. “10월 오후에 왜 저 창문을 활짝 열어 두는지 궁금하실 거예요”라고 조카는 잔디밭으로 향한 프랑스식 유리문을 가리키며 말했다. “글쎄요, 이맘때치고는 꽤 따뜻하네요”라고 프램튼이 말했다. “그런데 저 창문이 그 비극과 무슨 관련이 있나요?” “3년 전 오늘, 숙모의 남편과 두 남동생이 저 창문을 통해 사냥을 떠났어요. 그들은 끝내 돌아오지 못했죠. 좋아하던 사냥터로 가려고 숲을 가로지르다가 늪에 빠졌거든요. 그해 여름은 무척 축축하고 질척였어요. 다른 해에는 안전하던 곳들이 갑자기 위험해진 거죠. 그들의 시신은 끝내 발견되지 않았어요. 그게 이 이야기에서 가장 끔찍한 부분이에요.” 이때 소녀의 목소리는 자신만만한 어조를 잃고 떨리기 시작했다. “가엾은 숙모는 아직도 그들이 함께 잃어버린 작은 갈색 개와 함께 언젠가 저 창문으로 늘 그러던 것처럼 걸어 들어올 거라고 믿으세요. 그래서 창문을 매일 해 질 녘까지 열어 두는 거예요. 숙모는 그들이 어떻게 떠났는지 제게 자주 말해 주셨어요. 남편분은 흰 방수 코트를 팔에 걸치고 있었고, 막내 남동생 로니는 늘 그러듯 숙모를 놀리려고 ‘버티, 왜 그렇게 뛰어다니니?’를 부르고 있었죠. 숙모가 그 노래가 신경에 거슬린다고 했거든요. 가끔 이렇게 고요한 저녁이면, 저는 그들 모두가 저 창문으로 걸어 들어올 것만 같은 으스스한 기분이 들어요—” 그녀는 갑자기 말을 멈추고 살짝 몸을 떨었다. 숙모가 방으로 급히 들어와 늦어서 미안하다고 사과했을 때 프램튼은 안도했다.</div>
+</div>
+<div class="panel" id="p1-t4">
+<div class="sec-h">⑤ 주제와 요지 (Theme &amp; Main Idea)</div>
+<div class="tcard"><div class="tk">주제 (TOPIC)</div><div class="tv">조카가 들려주는, 창문을 통해 사냥을 떠나 돌아오지 못한 가족의 비극</div></div>
+<div class="tcard"><div class="tk">요지 (MAIN IDEA)</div><div class="tv">조카는 3년 전 숙모의 남편과 두 남동생이 창문을 통해 사냥을 나갔다가 늪에서 실종돼 시신도 찾지 못했고, 숙모가 그들이 돌아올 거라 믿어 창문을 열어 둔다고 으스스하게 이야기한다.</div></div>
+<div class="tcard"><div class="tk">구조 흐름 (STRUCTURE)</div><div class="flow">
+<div class="flowstep"><div class="flowcol"><div class="dot">1</div><div class="line"></div></div><div class="ftxt">도입: 프램튼이 숙모에 대해 거의 모른다고 하자 조카가 비극을 꺼냄</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">2</div><div class="line"></div></div><div class="ftxt">전개: 열린 창문의 사연 — 가족이 사냥 중 늪에 빠져 실종됨</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">3</div></div><div class="ftxt">절정: 숙모가 그들의 귀환을 믿어 창문을 열어 둔다는 이야기로 으스스한 분위기 고조</div></div>
+</div></div>
+</div>
+<div class="panel" id="p1-t5">
+<div class="sec-h">⑥ 변형문제 (Practice)</div>
+<div class="qz-note">▶ 각 선지를 클릭하면 정답/오답과 해설이 바로 표시됩니다. &#39;↺ 다시풀기&#39;로 초기화할 수 있어요.</div>
+<div class="qz" id="qz-1-0">
+<div class="qtype">주제 추론</div>
+<div class="qtext">1. 윗글의 주제로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,1,0)"><span class="ci">①</span><span class="ctx">사냥의 위험성과 늪지대 안전 수칙</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,1,0)"><span class="ci">②</span><span class="ctx">조카가 들려주는 가족의 비극과 열린 창문의 사연</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,0)"><span class="ci">③</span><span class="ctx">시골 저택의 독특한 건축 양식</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,0)"><span class="ci">④</span><span class="ctx">10월 날씨가 사람들의 기분에 미치는 영향</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,0)"><span class="ci">⑤</span><span class="ctx">미망인을 위한 사회적 지원의 필요성</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-1-0"><b>해설</b> &middot; 열린 창문에 얽힌 가족 실종의 비극을 조카가 들려주는 것이 글의 중심이다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(1,0)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-1-1">
+<div class="qtype">내용 불일치</div>
+<div class="qtext">2. 윗글의 내용과 일치하지 않는 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,1,1)"><span class="ci">①</span><span class="ctx">숙모의 남편과 두 남동생은 사냥을 떠났다가 돌아오지 못했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,1)"><span class="ci">②</span><span class="ctx">그들은 늪에 빠졌고 시신은 발견되지 않았다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,1)"><span class="ci">③</span><span class="ctx">숙모는 그들이 돌아올 거라 믿어 창문을 열어 둔다.</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,1,1)"><span class="ci">④</span><span class="ctx">조카는 비극을 이야기하며 끝까지 침착함을 유지했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,1)"><span class="ci">⑤</span><span class="ctx">막내 남동생은 떠날 때 노래를 부르고 있었다.</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-1-1"><b>해설</b> &middot; 조카의 목소리는 자신만만한 어조를 잃고 떨리기 시작했으므로 ‘끝까지 침착’은 불일치다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(1,1)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-1-2">
+<div class="qtype">어법</div>
+<div class="qtext">3. 다음 중 어법상 틀린 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,1,2)"><span class="ci">①</span><span class="ctx">Something undefinable about the room suggested that a man lived there</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,2)"><span class="ci">②</span><span class="ctx">While crossing the woods, they fell into a swamp</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,2)"><span class="ci">③</span><span class="ctx">Places that had been safe suddenly became dangerous</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,2)"><span class="ci">④</span><span class="ctx">That is why the window is kept open every day</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,1,2)"><span class="ci">⑤</span><span class="ctx">She stopped to speak suddenly and shook a little</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-1-2"><b>해설</b> &middot; 문맥상 ‘말을 멈추다’이므로 stop + 동명사. stopped to speak → stopped speaking 이 옳다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(1,2)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-1-3">
+<div class="qtype">빈칸 추론</div>
+<div class="qtext">4. 빈칸에 들어갈 말로 가장 적절한 것은?
+
+Mrs. Sappleton keeps the window open because she still believes that the lost men will _______.</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,1,3)"><span class="ci">①</span><span class="ctx">sell the old house someday</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,1,3)"><span class="ci">②</span><span class="ctx">come back through that window</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,3)"><span class="ci">③</span><span class="ctx">stop hunting in the woods</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,3)"><span class="ci">④</span><span class="ctx">find a new brown dog</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,3)"><span class="ci">⑤</span><span class="ctx">apologize for being late</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-1-3"><b>해설</b> &middot; 조카의 말에 따르면 숙모는 그들이 창문으로 돌아올 거라 믿어 창문을 열어 둔다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(1,3)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-1-4">
+<div class="qtype">분위기</div>
+<div class="qtext">5. 윗글의 마지막 부분에 드러난 분위기로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,1,4)"><span class="ci">①</span><span class="ctx">cheerful and festive</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,1,4)"><span class="ci">②</span><span class="ctx">eerie and mysterious</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,4)"><span class="ci">③</span><span class="ctx">humorous and lighthearted</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,4)"><span class="ci">④</span><span class="ctx">calm and indifferent</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,1,4)"><span class="ci">⑤</span><span class="ctx">hopeful and bright</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-1-4"><b>해설</b> &middot; 떨리는 목소리, 으스스한 느낌, 실종된 가족의 귀환 이야기가 기이하고 신비로운 분위기를 만든다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(1,4)">↺ 다시풀기</button></div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 1] 다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+<div class="econd">조건: 본문에 쓰인 단어를 그대로 활용할 것.<br><br>The niece explains that the window is kept open because her aunt believes the men, lost in a (A) ______, will return; the men’s (B) ______ were never found.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-1-0')">✨ 모범답안 보기</button>
+<div class="model" id="m-1-0"><div class="ml">모범답안</div>(A) swamp  (B) bodies</div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 2] 새플턴 부인이 창문을 매일 해 질 녘까지 열어 두는 이유를 우리말로 서술하시오.</div>
+<div class="econd">조건: 본문 내용에 근거하여 한 문장으로 완성할 것.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-1-1')">✨ 모범답안 보기</button>
+<div class="model" id="m-1-1"><div class="ml">모범답안</div>실종된 남편과 두 남동생, 그리고 갈색 개가 늘 그랬듯 그 창문을 통해 언젠가 돌아올 것이라고 여전히 믿기 때문이다.</div>
+</div>
+</div>
+</section>
+<section class="passage" id="pass2">
+<div class="phead"><span class="pno">03</span><span class="ph-t">The Open Window (3)</span><span class="ph-s">그들의 귀환</span></div>
+<div class="tabs">
+<button class="tab on" id="tab-2-0" onclick="showTab(2,0)">전문</button>
+<button class="tab" id="tab-2-1" onclick="showTab(2,1)">문장분석</button>
+<button class="tab" id="tab-2-2" onclick="showTab(2,2)">핵심단어 및 표현</button>
+<button class="tab" id="tab-2-3" onclick="showTab(2,3)">전문해석</button>
+<button class="tab" id="tab-2-4" onclick="showTab(2,4)">주제와 요지</button>
+<button class="tab" id="tab-2-5" onclick="showTab(2,5)">변형문제</button>
+</div>
+<div class="panel on" id="p2-t0">
+<div class="sec-h">① 전문 (Full Text)</div>
+<div class="fullbox">
+<p>“I hope Vera has been amusing you,” she said.</p>
+<p>“She has been very interesting,” said Framton.</p>
+<p>“I hope you don’t mind the open window,” said Mrs. Sappleton. “My husband and brothers will soon be back from hunting, and they always come in this way. They’ve been out in the forest today, so they’ll make a mess of my poor carpets. Men always do that sort of thing, don’t they?”</p>
+<p>She talked cheerfully about hunting and the lack of birds in the area. To Framton, it was dreadful to listen to her. He made a partially successful effort to change the subject to a less upsetting topic. He was conscious that Mrs. Sappleton was giving him only a small part of her attention. Her eyes were constantly moving past him to the open window and the lawn beyond. It was an unfortunate coincidence that he had visited her on such a tragic anniversary.</p>
+<p>“My doctors ordered me to rest and to avoid both excitement and physical exercise,” said Framton, who mistakenly believed that strangers were interested in his illnesses, as well as their causes and cures. “However, they are not so much in agreement on what exactly my diet should be,” he continued.</p>
+<p>“No?” asked Mrs. Sappleton, barely holding back a yawn at the last moment. Then she suddenly smiled and sat up straight—but it was not because of what Framton was saying.</p>
+<p>“Here they are at last!” she cried in delight. “Just in time for tea. But they look as if they were in the mud up to their eyes!”</p>
+<p>Framton trembled slightly and turned towards the niece with a look that expressed sympathy for her aunt’s condition. The girl was staring out through the open window with horror in her eyes. Suddenly feeling fear in his stomach, Framton turned around in his seat and looked in the same direction.</p>
+<p>In the evening darkness, three figures were walking across the lawn towards the window. They all carried guns under their arms, and one of them had a white coat over his shoulders. A tired brown dog walked at their feet. They silently neared the house, and then a young voice began to sing in the dark, “Bertie, why do you bound?”</p>
+</div>
+</div>
+<div class="panel" id="p2-t1">
+<div class="sec-h">② 문장분석 (Sentence Analysis)</div>
+<div class="snt">
+<div class="snum">①</div>
+<div class="enbox">“I hope Vera has been amusing you,” she said.</div>
+<div class="slash"><span class="lab">직독직해</span>“I hope / Vera has been amusing you,” / she said.</div>
+<div class="ko"><span class="lab">해석</span>“베라가 당신을 즐겁게 해 드렸기를 바라요,” / 그녀가 말했다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ hope (that) + 절</span><br><span class="ex">▶ I hope Vera has been amusing you</span><br><span class="pt">★ hope 뒤 접속사 that 생략. 명사절이 목적어</span></div>
+<div class="gi"><span class="nm">◆ 현재완료진행 has been -ing</span><br><span class="ex">▶ Vera has been amusing you</span><br><span class="pt">★ 과거부터 지금까지 계속되어 온 동작. ‘줄곧 즐겁게 해 오다’</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">②</div>
+<div class="enbox">“She has been very interesting,” said Framton.</div>
+<div class="slash"><span class="lab">직독직해</span>“She has been very interesting,” / said Framton.</div>
+<div class="ko"><span class="lab">해석</span>“그녀는 무척 흥미로웠어요,” / 프램튼이 말했다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 현재완료 (계속) has been</span><br><span class="ex">▶ She has been very interesting</span><br><span class="pt">★ 과거부터 지금까지의 상태 지속. be동사의 현재완료형</span></div>
+<div class="gi"><span class="nm">◆ 감정형용사 -ing</span><br><span class="ex">▶ very interesting</span><br><span class="pt">★ interesting = (사물이) 흥미를 주는. 사람이 흥미를 느끼면 interested</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">③</div>
+<div class="enbox">“I hope you don’t mind the open window,” said Mrs. Sappleton. “My husband and brothers will soon be back from hunting, and they always come in this way. They’ve been out in the forest today, so they’ll make a mess of my poor carpets. Men always do that sort of thing, don’t they?”</div>
+<div class="slash"><span class="lab">직독직해</span>“I hope / you don’t mind the open window,” / said Mrs. Sappleton. / “My husband and brothers / will soon be back from hunting, / and they always come in this way. / They’ve been out in the forest today, / so they’ll make a mess of my poor carpets. / Men always do that sort of thing, / don’t they?”</div>
+<div class="ko"><span class="lab">해석</span>“바라요 / 당신이 열린 창문을 꺼리지 않기를,” / 새플턴 부인이 말했다. / “제 남편과 남동생들이 / 곧 사냥에서 돌아올 거예요, / 그리고 그들은 늘 이쪽으로 들어와요. / 그들은 오늘 숲에 나가 있었으니, / 제 가엾은 카펫을 엉망으로 만들 거예요. / 남자들은 늘 그런 짓을 하죠, / 그렇지 않나요?”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ mind + 명사/동명사 (꺼리다)</span><br><span class="ex">▶ you don’t mind the open window</span><br><span class="pt">★ mind = ~을 꺼리다, 신경 쓰다. 부정문/의문문에 주로 쓰임</span></div>
+<div class="gi"><span class="nm">◆ make a mess of (관용)</span><br><span class="ex">▶ make a mess of my poor carpets</span><br><span class="pt">★ make a mess of = ~을 엉망으로 만들다</span></div>
+<div class="gi"><span class="nm">◆ 부가의문문</span><br><span class="ex">▶ Men always do that sort of thing, don’t they?</span><br><span class="pt">★ 긍정 평서문 → 부정 부가의문문. 동의/확인을 구함</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">④</div>
+<div class="enbox">She talked cheerfully about hunting and the lack of birds in the area. To Framton, it was dreadful to listen to her. He made a partially successful effort to change the subject to a less upsetting topic. He was conscious that Mrs. Sappleton was giving him only a small part of her attention. Her eyes were constantly moving past him to the open window and the lawn beyond. It was an unfortunate coincidence that he had visited her on such a tragic anniversary.</div>
+<div class="slash"><span class="lab">직독직해</span>She talked cheerfully / about hunting and the lack of birds / in the area. / To Framton, / it was dreadful / to listen to her. / He made a partially successful effort / to change the subject / to a less upsetting topic. / He was conscious / that Mrs. Sappleton was giving him / only a small part of her attention. / Her eyes were constantly moving past him / to the open window and the lawn beyond. / It was an unfortunate coincidence / that he had visited her / on such a tragic anniversary.</div>
+<div class="ko"><span class="lab">해석</span>그녀는 명랑하게 이야기했다 / 사냥과 새들의 부족에 대해 / 그 지역의. / 프램튼에게는, / 끔찍한 일이었다 / 그녀의 말을 듣는 것이. / 그는 부분적으로만 성공한 노력을 기울였다 / 화제를 바꾸려고 / 덜 불편한 주제로. / 그는 의식하고 있었다 / 새플턴 부인이 그에게 주고 있다는 것을 / 그녀 관심의 작은 일부만. / 그녀의 눈은 끊임없이 그를 지나쳐 움직였다 / 열린 창문과 그 너머 잔디밭으로. / 불운한 우연이었다 / 그가 그녀를 방문한 것은 / 그토록 비극적인 기일에.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 가주어 it ~ to부정사</span><br><span class="ex">▶ it was dreadful to listen to her</span><br><span class="pt">★ it = 가주어, to listen이 진주어. ‘그녀 말 듣기가 끔찍했다’</span></div>
+<div class="gi"><span class="nm">◆ be conscious that + 절</span><br><span class="ex">▶ He was conscious that ...</span><br><span class="pt">★ be conscious that = ~을 의식하다/알고 있다. that 명사절</span></div>
+<div class="gi"><span class="nm">◆ 가주어 it ~ that절 (진주어)</span><br><span class="ex">▶ It was ... coincidence that he had visited</span><br><span class="pt">★ it 가주어, that절 진주어. had visited는 대과거(이미 방문해 있던 상태)</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑤</div>
+<div class="enbox">“My doctors ordered me to rest and to avoid both excitement and physical exercise,” said Framton, who mistakenly believed that strangers were interested in his illnesses, as well as their causes and cures. “However, they are not so much in agreement on what exactly my diet should be,” he continued.</div>
+<div class="slash"><span class="lab">직독직해</span>“My doctors ordered me / to rest / and to avoid / both excitement and physical exercise,” / said Framton, / who mistakenly believed / that strangers were interested in his illnesses, / as well as their causes and cures. / “However, they are not so much in agreement / on what exactly my diet should be,” / he continued.</div>
+<div class="ko"><span class="lab">해석</span>“제 의사들은 제게 지시했어요 / 쉬라고 / 그리고 피하라고 / 흥분과 신체 운동 둘 다를,” / 프램튼이 말했다, / (그런데) 그는 잘못 믿고 있었다 / 낯선 이들이 자기 병에 관심이 있다고 / 그 원인과 치료법뿐만 아니라. / “하지만 의사들은 그다지 의견이 일치하지 않아요 / 정확히 제 식단이 어때야 하는지에 대해서는,” / 그가 말을 이었다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ order + O + to부정사 (5형식)</span><br><span class="ex">▶ ordered me to rest and to avoid</span><br><span class="pt">★ order O to V = O에게 ~하라고 지시하다. to부정사 두 개가 and로 병렬</span></div>
+<div class="gi"><span class="nm">◆ both A and B</span><br><span class="ex">▶ both excitement and physical exercise</span><br><span class="pt">★ both A and B = A와 B 둘 다. 상관접속사</span></div>
+<div class="gi"><span class="nm">◆ B as well as A</span><br><span class="ex">▶ his illnesses, as well as their causes and cures</span><br><span class="pt">★ B as well as A = A뿐만 아니라 B도. 강조는 B(앞쪽)에</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑥</div>
+<div class="enbox">“No?” asked Mrs. Sappleton, barely holding back a yawn at the last moment. Then she suddenly smiled and sat up straight—but it was not because of what Framton was saying.</div>
+<div class="slash"><span class="lab">직독직해</span>“No?” / asked Mrs. Sappleton, / barely holding back a yawn / at the last moment. / Then she suddenly smiled / and sat up straight— / but it was not / because of what Framton was saying.</div>
+<div class="ko"><span class="lab">해석</span>“아니요?” / 새플턴 부인이 물었다, / 가까스로 하품을 참으며 / 마지막 순간에. / 그러더니 그녀는 갑자기 미소 짓고 / 똑바로 앉았다— / 하지만 그것은 ~ 때문이 아니었다 / 프램튼이 말하고 있던 것 때문이.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 분사구문 (부수 동작)</span><br><span class="ex">▶ barely holding back a yawn</span><br><span class="pt">★ 주절에 부수되는 동작을 -ing로. barely = 가까스로, 거의 ~못하게</span></div>
+<div class="gi"><span class="nm">◆ 관계대명사 what (선행사 포함)</span><br><span class="ex">▶ what Framton was saying</span><br><span class="pt">★ what = the thing which. ‘프램튼이 말하던 것’. 전치사 of의 목적어</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑦</div>
+<div class="enbox">“Here they are at last!” she cried in delight. “Just in time for tea. But they look as if they were in the mud up to their eyes!”</div>
+<div class="slash"><span class="lab">직독직해</span>“Here they are at last!” / she cried in delight. / “Just in time for tea. / But they look / as if they were in the mud / up to their eyes!”</div>
+<div class="ko"><span class="lab">해석</span>“드디어 그들이 왔네요!” / 그녀가 기뻐서 외쳤다. / “차 마실 시간에 딱 맞춰. / 그런데 그들은 보이네요 / 마치 진흙 속에 있던 것처럼 / 눈까지!”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ Here + 주어 + 동사 (유도부사)</span><br><span class="ex">▶ Here they are at last</span><br><span class="pt">★ Here 다음 대명사 주어는 도치하지 않음(Here they are). 명사 주어면 도치</span></div>
+<div class="gi"><span class="nm">◆ look as if + 절</span><br><span class="ex">▶ they look as if they were in the mud</span><br><span class="pt">★ look as if = 마치 ~인 것처럼 보이다. 여기 were는 직설법 과거로도 해석 가능</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑧</div>
+<div class="enbox">Framton trembled slightly and turned towards the niece with a look that expressed sympathy for her aunt’s condition. The girl was staring out through the open window with horror in her eyes. Suddenly feeling fear in his stomach, Framton turned around in his seat and looked in the same direction.</div>
+<div class="slash"><span class="lab">직독직해</span>Framton trembled slightly / and turned towards the niece / with a look / that expressed sympathy / for her aunt’s condition. / The girl was staring out / through the open window / with horror in her eyes. / Suddenly feeling fear in his stomach, / Framton turned around in his seat / and looked in the same direction.</div>
+<div class="ko"><span class="lab">해석</span>프램튼은 살짝 몸을 떨었고 / 조카 쪽으로 돌아섰다 / 표정을 하고 / 동정을 나타내는 / 그녀 숙모의 상태에 대한. / 소녀는 밖을 응시하고 있었다 / 열린 창문을 통해 / 두 눈에 공포를 담고. / 갑자기 뱃속에 두려움을 느끼며, / 프램튼은 자리에서 돌아섰고 / 같은 방향을 바라보았다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ with + 명사 + 형용사구 (부대상황)</span><br><span class="ex">▶ with horror in her eyes</span><br><span class="pt">★ with + O + 전치사구 = O가 ~한 채로. 동시 상황 묘사</span></div>
+<div class="gi"><span class="nm">◆ 분사구문 (이유/동시)</span><br><span class="ex">▶ Suddenly feeling fear in his stomach</span><br><span class="pt">★ = As he suddenly felt fear. 분사구문이 동작의 배경 제시</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑨</div>
+<div class="enbox">In the evening darkness, three figures were walking across the lawn towards the window. They all carried guns under their arms, and one of them had a white coat over his shoulders. A tired brown dog walked at their feet. They silently neared the house, and then a young voice began to sing in the dark, “Bertie, why do you bound?”</div>
+<div class="slash"><span class="lab">직독직해</span>In the evening darkness, / three figures were walking / across the lawn / towards the window. / They all carried guns / under their arms, / and one of them / had a white coat over his shoulders. / A tired brown dog / walked at their feet. / They silently neared the house, / and then a young voice / began to sing in the dark, / “Bertie, why do you bound?”</div>
+<div class="ko"><span class="lab">해석</span>저녁 어스름 속에서, / 세 형체가 걸어오고 있었다 / 잔디밭을 가로질러 / 창문 쪽으로. / 그들 모두 총을 들고 있었고 / 팔 아래에, / 그중 하나는 / 어깨에 흰 코트를 걸치고 있었다. / 지친 갈색 개 한 마리가 / 그들 발치에서 걸었다. / 그들은 조용히 집에 다가왔고, / 그러더니 젊은 목소리가 / 어둠 속에서 노래하기 시작했다, / “버티, 왜 그렇게 뛰어다니니?”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 과거진행 were walking</span><br><span class="ex">▶ three figures were walking across the lawn</span><br><span class="pt">★ 과거의 한 시점에 진행 중이던 동작. ‘걸어오고 있었다’</span></div>
+<div class="gi"><span class="nm">◆ near (타동사 = ~에 다가가다)</span><br><span class="ex">▶ They silently neared the house</span><br><span class="pt">★ near가 동사로 쓰이면 ‘~에 가까워지다’. 전치사 없이 목적어를 취함</span></div>
+</div>
+</div>
+</div>
+<div class="panel" id="p2-t2">
+<div class="sec-h">③ 핵심단어 및 표현 (Key Words &amp; Expressions)</div>
+<div class="wtable">
+<div class="wrow"><div class="wc w-word"><b>amuse</b></div><div class="wc w-mean">즐겁게 하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">amusing (adj.), amusement (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>mind</b></div><div class="wc w-mean">꺼리다, 신경 쓰다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>make a mess of</b></div><div class="wc w-mean">~을 엉망으로 만들다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">messy (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>cheerfully</b></div><div class="wc w-mean">명랑하게, 쾌활하게</div><div class="wc w-pos">adv.</div><div class="wc w-deriv">cheerful (adj.), cheer (n./v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>dreadful</b></div><div class="wc w-mean">끔찍한, 지독한</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">dread (v./n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>upsetting</b></div><div class="wc w-mean">속상하게 하는, 불편한</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">upset (v./adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>conscious</b></div><div class="wc w-mean">의식하는, 알고 있는</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">consciousness (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>coincidence</b></div><div class="wc w-mean">우연(의 일치)</div><div class="wc w-pos">n.</div><div class="wc w-deriv">coincide (v.), coincidental (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>anniversary</b></div><div class="wc w-mean">기일, 기념일</div><div class="wc w-pos">n.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>in agreement</b></div><div class="wc w-mean">의견이 일치하는</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">agree (v.), agreement (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>hold back</b></div><div class="wc w-mean">참다, 억누르다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>in delight</b></div><div class="wc w-mean">기뻐서, 즐거워하며</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">delighted (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>sympathy</b></div><div class="wc w-mean">동정, 연민</div><div class="wc w-pos">n.</div><div class="wc w-deriv">sympathetic (adj.), sympathize (v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>horror</b></div><div class="wc w-mean">공포, 경악</div><div class="wc w-pos">n.</div><div class="wc w-deriv">horrible (adj.), horrify (v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>figure</b></div><div class="wc w-mean">형체, 인물</div><div class="wc w-pos">n.</div><div class="wc w-deriv">—</div></div>
+</div>
+</div>
+<div class="panel" id="p2-t3">
+<div class="sec-h">④ 전문해석 (Translation)</div>
+<div class="transbox">“베라가 당신을 잘 즐겁게 해 드렸기를 바라요”라고 그녀가 말했다. “아주 흥미로웠어요”라고 프램튼이 말했다. “열린 창문을 꺼리지 않으셨으면 해요”라고 새플턴 부인이 말했다. “남편과 동생들이 곧 사냥에서 돌아올 텐데, 늘 이쪽으로 들어오거든요. 오늘 숲에 나가 있었으니 제 가엾은 카펫을 엉망으로 만들 거예요. 남자들은 늘 그런 짓을 하죠, 안 그래요?” 그녀는 사냥과 그 지역의 새 부족에 대해 명랑하게 떠들었다. 프램튼에게는 그 말을 듣는 것이 끔찍했다. 그는 덜 불편한 화제로 말을 돌리려고 절반쯤 성공한 노력을 기울였다. 그는 새플턴 부인이 자기에게 관심의 일부만 두고 있음을 의식하고 있었다. 그녀의 눈은 끊임없이 그를 지나쳐 열린 창문과 그 너머 잔디밭으로 향했다. 하필 이토록 비극적인 기일에 그녀를 방문한 것은 불운한 우연이었다. “제 의사들은 제게 쉬고 흥분과 운동을 둘 다 피하라고 했어요”라고, 낯선 사람들이 자기 병과 그 원인·치료법에 관심이 있으리라 잘못 믿는 프램튼이 말했다. “하지만 제 식단이 정확히 어때야 하는지에 대해서는 의사들 의견이 별로 일치하지 않더군요”라고 그는 말을 이었다. “그래요?” 새플턴 부인이 마지막 순간에 하품을 가까스로 참으며 물었다. 그러더니 그녀는 갑자기 미소 짓고 똑바로 앉았다—하지만 그것은 프램튼이 한 말 때문이 아니었다. “드디어 왔네요!” 그녀가 기뻐서 외쳤다. “차 마실 시간에 딱 맞춰서요. 그런데 눈까지 진흙투성이로 보이네요!” 프램튼은 살짝 몸을 떨며, 숙모의 상태를 안쓰러워하는 표정으로 조카 쪽을 돌아보았다. 소녀는 두 눈에 공포를 담은 채 열린 창문 밖을 응시하고 있었다. 갑자기 뱃속에 두려움이 솟구친 프램튼은 자리에서 몸을 돌려 같은 방향을 바라보았다. 저녁 어스름 속에서, 세 형체가 잔디밭을 가로질러 창문 쪽으로 걸어오고 있었다. 그들은 모두 팔 아래에 총을 끼고 있었고, 그중 하나는 어깨에 흰 코트를 걸치고 있었다. 지친 갈색 개 한 마리가 그들 발치에서 걸었다. 그들은 조용히 집으로 다가왔고, 그때 한 젊은 목소리가 어둠 속에서 노래하기 시작했다. “버티, 왜 그렇게 뛰어다니니?”</div>
+</div>
+<div class="panel" id="p2-t4">
+<div class="sec-h">⑤ 주제와 요지 (Theme &amp; Main Idea)</div>
+<div class="tcard"><div class="tk">주제 (TOPIC)</div><div class="tv">숙모의 등장과, 조카의 이야기 그대로 창문으로 걸어 들어오는 세 형체</div></div>
+<div class="tcard"><div class="tk">요지 (MAIN IDEA)</div><div class="tv">숙모는 남편과 동생들이 곧 사냥에서 돌아온다며 명랑하게 창문 밖을 살피고, 마침내 조카가 말한 그대로 흰 코트를 걸친 세 형체와 갈색 개가 노래와 함께 창문으로 다가오자 프램튼은 공포에 휩싸인다.</div></div>
+<div class="tcard"><div class="tk">구조 흐름 (STRUCTURE)</div><div class="flow">
+<div class="flowstep"><div class="flowcol"><div class="dot">1</div><div class="line"></div></div><div class="ftxt">도입: 숙모가 등장해 곧 돌아올 가족 이야기를 명랑하게 함</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">2</div><div class="line"></div></div><div class="ftxt">전개: 프램튼은 그 말이 끔찍하게 들려 화제를 돌리려 하고, 숙모는 창밖만 응시함</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">3</div></div><div class="ftxt">절정: 조카의 이야기 그대로 세 형체와 개가 노래하며 창문으로 다가옴</div></div>
+</div></div>
+</div>
+<div class="panel" id="p2-t5">
+<div class="sec-h">⑥ 변형문제 (Practice)</div>
+<div class="qz-note">▶ 각 선지를 클릭하면 정답/오답과 해설이 바로 표시됩니다. &#39;↺ 다시풀기&#39;로 초기화할 수 있어요.</div>
+<div class="qz" id="qz-2-0">
+<div class="qtype">주제 추론</div>
+<div class="qtext">1. 윗글의 주제로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,2,0)"><span class="ci">①</span><span class="ctx">사냥 후 카펫을 청소하는 효율적인 방법</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,0)"><span class="ci">②</span><span class="ctx">건강 관리를 위한 의사들의 식단 조언</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,2,0)"><span class="ci">③</span><span class="ctx">숙모의 명랑한 대화와 창문으로 다가오는 세 형체</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,0)"><span class="ci">④</span><span class="ctx">시골 지역의 조류 개체 수 감소 문제</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,0)"><span class="ci">⑤</span><span class="ctx">낯선 사람과의 예의 바른 대화법</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-2-0"><b>해설</b> &middot; 숙모의 명랑한 대화와, 조카 이야기 그대로 창문으로 다가오는 세 형체가 글의 핵심이다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(2,0)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-2-1">
+<div class="qtype">내용 일치</div>
+<div class="qtext">2. 윗글의 내용과 일치하는 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,2,1)"><span class="ci">①</span><span class="ctx">프램튼은 숙모의 사냥 이야기를 즐겁게 들었다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,1)"><span class="ci">②</span><span class="ctx">숙모는 프램튼의 병 이야기에 깊이 집중했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,2,1)"><span class="ci">③</span><span class="ctx">프램튼은 자기 병에 사람들이 관심 있다고 잘못 믿었다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,1)"><span class="ci">④</span><span class="ctx">창문 밖에는 아무도 나타나지 않았다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,1)"><span class="ci">⑤</span><span class="ctx">조카는 창밖을 보며 환하게 미소 지었다.</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-2-1"><b>해설</b> &middot; 프램튼은 낯선 이들이 자기 병과 그 원인·치료에 관심 있으리라 잘못 믿고 있었다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(2,1)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-2-2">
+<div class="qtype">어법</div>
+<div class="qtext">3. 다음 중 어법상 틀린 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,2,2)"><span class="ci">①</span><span class="ctx">it was dreadful to listen to her</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,2)"><span class="ci">②</span><span class="ctx">My doctors ordered me to rest and to avoid excitement</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,2)"><span class="ci">③</span><span class="ctx">barely holding back a yawn at the last moment</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,2,2)"><span class="ci">④</span><span class="ctx">it was not because of that Framton was saying</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,2)"><span class="ci">⑤</span><span class="ctx">three figures were walking across the lawn</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-2-2"><b>해설</b> &middot; 전치사 of의 목적어로 선행사를 포함하는 관계대명사가 필요하므로 that → what 이 옳다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(2,2)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-2-3">
+<div class="qtype">심경 변화</div>
+<div class="qtext">4. 윗글에서 Framton의 심경 변화로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="1" onclick="pick(this,2,3)"><span class="ci">①</span><span class="ctx">bored → terrified</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,3)"><span class="ci">②</span><span class="ctx">joyful → calm</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,3)"><span class="ci">③</span><span class="ctx">angry → grateful</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,3)"><span class="ci">④</span><span class="ctx">relaxed → proud</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,3)"><span class="ci">⑤</span><span class="ctx">curious → satisfied</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-2-3"><b>해설</b> &middot; 지루하게 자기 이야기를 늘어놓다가, 세 형체를 보고 뱃속에 공포를 느끼는 변화가 드러난다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(2,3)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-2-4">
+<div class="qtype">지칭 추론</div>
+<div class="qtext">5. 밑줄 친 three figures 가 가리키는 대상으로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,2,4)"><span class="ci">①</span><span class="ctx">프램튼과 숙모와 조카</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,4)"><span class="ci">②</span><span class="ctx">마을에서 온 사냥꾼 손님들</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,2,4)"><span class="ci">③</span><span class="ctx">흰 코트를 걸친 남편과 두 남동생</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,4)"><span class="ci">④</span><span class="ctx">의사 세 명</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,2,4)"><span class="ci">⑤</span><span class="ctx">이웃집 사람들</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-2-4"><b>해설</b> &middot; 흰 코트, 총, 갈색 개, 노래 등 조카가 묘사한 실종 가족의 특징과 일치한다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(2,4)">↺ 다시풀기</button></div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 1] 다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+<div class="econd">조건: 본문에 쓰인 단어를 그대로 활용할 것.<br><br>Mrs. Sappleton kept looking at the lawn, and at last three (A) ______ carrying guns, with a brown dog at their feet, came toward the window, which filled Framton with (B) ______.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-2-0')">✨ 모범답안 보기</button>
+<div class="model" id="m-2-0"><div class="ml">모범답안</div>(A) figures  (B) fear (또는 horror)</div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 2] 세 형체가 다가올 때 Framton과 조카(Vera)의 반응이 어떻게 달랐는지 우리말로 서술하시오.</div>
+<div class="econd">조건: 본문 내용에 근거하여 두 사람의 반응을 각각 한 가지씩 쓸 것.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-2-1')">✨ 모범답안 보기</button>
+<div class="model" id="m-2-1"><div class="ml">모범답안</div>프램튼은 뱃속에 두려움을 느끼며 몸을 떨었고, 조카(베라)는 두 눈에 공포를 담은 채 창밖을 응시했다.</div>
+</div>
+</div>
+</section>
+<section class="passage" id="pass3">
+<div class="phead"><span class="pno">04</span><span class="ph-t">The Open Window (4)</span><span class="ph-s">반전 — 즉석에서 지어낸 이야기</span></div>
+<div class="tabs">
+<button class="tab on" id="tab-3-0" onclick="showTab(3,0)">전문</button>
+<button class="tab" id="tab-3-1" onclick="showTab(3,1)">문장분석</button>
+<button class="tab" id="tab-3-2" onclick="showTab(3,2)">핵심단어 및 표현</button>
+<button class="tab" id="tab-3-3" onclick="showTab(3,3)">전문해석</button>
+<button class="tab" id="tab-3-4" onclick="showTab(3,4)">주제와 요지</button>
+<button class="tab" id="tab-3-5" onclick="showTab(3,5)">변형문제</button>
+</div>
+<div class="panel on" id="p3-t0">
+<div class="sec-h">① 전문 (Full Text)</div>
+<div class="fullbox">
+<p>Framton grabbed wildly for his umbrella and hat. He barely noticed the driveway and the front gate as he ran away from the house. A man riding his bike along the road had to ride into a bush to avoid crashing into him.</p>
+<p>“Here we are, my dear,” said the man with the white coat, coming in through the open window. “Our clothes got a bit muddy, but they’re mostly dry now. Who was that who just ran out of the room as we arrived?”</p>
+<p>“An unusual man named Mr. Nuttel,” said Mrs. Sappleton. “He talked only about his illnesses and dashed off without saying goodbye or apologizing when you arrived. It was like he had seen a ghost.”</p>
+<p>“I think it was the dog,” said the niece calmly. “He told me he was scared of dogs. He was once hunted into a cemetery somewhere along the banks of the Ganges by a pack of wild dogs and had to spend the night in a newly dug grave with the creatures barking furiously just above him. That would be enough to make anyone lose their nerve.”</p>
+<p>Coming up with elaborate tales on short notice was her speciality.</p>
+</div>
+</div>
+<div class="panel" id="p3-t1">
+<div class="sec-h">② 문장분석 (Sentence Analysis)</div>
+<div class="snt">
+<div class="snum">①</div>
+<div class="enbox">Framton grabbed wildly for his umbrella and hat. He barely noticed the driveway and the front gate as he ran away from the house. A man riding his bike along the road had to ride into a bush to avoid crashing into him.</div>
+<div class="slash"><span class="lab">직독직해</span>Framton grabbed wildly / for his umbrella and hat. / He barely noticed / the driveway and the front gate / as he ran away from the house. / A man riding his bike along the road / had to ride into a bush / to avoid crashing into him.</div>
+<div class="ko"><span class="lab">해석</span>프램튼은 마구 움켜잡았다 / 자기 우산과 모자를. / 그는 거의 알아차리지 못했다 / 진입로와 정문을 / 집에서 달아나면서. / 길을 따라 자전거를 타던 한 남자는 / 덤불 속으로 들어가야 했다 / 그와 부딪치는 것을 피하려고.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 준부정어 barely</span><br><span class="ex">▶ He barely noticed the driveway</span><br><span class="pt">★ barely = 거의 ~않다(부정의 의미). ‘거의 알아차리지 못했다’</span></div>
+<div class="gi"><span class="nm">◆ 현재분사 후치수식</span><br><span class="ex">▶ A man riding his bike along the road</span><br><span class="pt">★ A man (who was) riding ~. 분사가 명사를 뒤에서 수식</span></div>
+<div class="gi"><span class="nm">◆ avoid + 동명사</span><br><span class="ex">▶ to avoid crashing into him</span><br><span class="pt">★ avoid는 동명사를 목적어로 취함(to부정사 불가). crashing into = ~와 충돌하기</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">②</div>
+<div class="enbox">“Here we are, my dear,” said the man with the white coat, coming in through the open window. “Our clothes got a bit muddy, but they’re mostly dry now. Who was that who just ran out of the room as we arrived?”</div>
+<div class="slash"><span class="lab">직독직해</span>“Here we are, my dear,” / said the man with the white coat, / coming in through the open window. / “Our clothes got a bit muddy, / but they’re mostly dry now. / Who was that / who just ran out of the room / as we arrived?”</div>
+<div class="ko"><span class="lab">해석</span>“여보, 우리 왔소,” / 흰 코트를 입은 남자가 말했다, / 열린 창문을 통해 들어오면서. / “우리 옷이 좀 진흙투성이가 됐지만, / 이제 거의 다 말랐소. / 그게 누구였소 / 방에서 막 뛰쳐나간 / 우리가 도착했을 때?”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ get + 형용사 (~해지다)</span><br><span class="ex">▶ Our clothes got a bit muddy</span><br><span class="pt">★ get + 형용사 = ~한 상태가 되다. 상태 변화를 나타냄</span></div>
+<div class="gi"><span class="nm">◆ 의문사 + 관계대명사 who 중복</span><br><span class="ex">▶ Who was that who just ran out</span><br><span class="pt">★ 앞 who는 의문사, 뒤 who는 that(사람)을 수식하는 관계대명사</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">③</div>
+<div class="enbox">“An unusual man named Mr. Nuttel,” said Mrs. Sappleton. “He talked only about his illnesses and dashed off without saying goodbye or apologizing when you arrived. It was like he had seen a ghost.”</div>
+<div class="slash"><span class="lab">직독직해</span>“An unusual man / named Mr. Nuttel,” / said Mrs. Sappleton. / “He talked only about his illnesses / and dashed off / without saying goodbye or apologizing / when you arrived. / It was like / he had seen a ghost.”</div>
+<div class="ko"><span class="lab">해석</span>“별난 남자였어요 / 너틀 씨라는 이름의,” / 새플턴 부인이 말했다. / “그는 자기 병 이야기만 하다가 / 후다닥 달아났어요 / 작별 인사도 사과도 없이 / 당신들이 도착했을 때. / 마치 ~ 같았어요 / 그가 유령을 본 것처럼.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 과거분사 후치수식</span><br><span class="ex">▶ An unusual man named Mr. Nuttel</span><br><span class="pt">★ a man (who was) named ~. ‘~라는 이름의’. 과거분사가 명사 수식</span></div>
+<div class="gi"><span class="nm">◆ as if / like + 과거완료 (가정)</span><br><span class="ex">▶ It was like he had seen a ghost</span><br><span class="pt">★ 마치 ~했던 것처럼. 주절(과거)보다 앞선 일이라 had p.p.</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">④</div>
+<div class="enbox">“I think it was the dog,” said the niece calmly. “He told me he was scared of dogs. He was once hunted into a cemetery somewhere along the banks of the Ganges by a pack of wild dogs and had to spend the night in a newly dug grave with the creatures barking furiously just above him. That would be enough to make anyone lose their nerve.”</div>
+<div class="slash"><span class="lab">직독직해</span>“I think / it was the dog,” / said the niece calmly. / “He told me / he was scared of dogs. / He was once hunted into a cemetery / somewhere along the banks of the Ganges / by a pack of wild dogs / and had to spend the night / in a newly dug grave / with the creatures barking furiously / just above him. / That would be enough / to make anyone lose their nerve.”</div>
+<div class="ko"><span class="lab">해석</span>“제 생각엔 / 그건 개 때문이었어요,” / 조카가 침착하게 말했다. / “그가 제게 말했거든요 / 자기가 개를 무서워한다고. / 그는 한때 묘지로 내몰린 적이 있대요 / 갠지스강 기슭 어딘가에서 / 한 무리의 들개 떼에게 / 그래서 하룻밤을 보내야 했대요 / 새로 판 무덤 속에서 / 그 짐승들이 사납게 짖어 대는 가운데 / 바로 그의 머리 위에서. / 그 정도면 충분할 거예요 / 누구든 정신이 나가게 만들기에.”</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 수동태 + 행위자 by</span><br><span class="ex">▶ He was once hunted ... by a pack of wild dogs</span><br><span class="pt">★ be + p.p. + by 행위자. ‘들개 떼에게 내몰렸다’</span></div>
+<div class="gi"><span class="nm">◆ with + O + 분사 (부대상황)</span><br><span class="ex">▶ with the creatures barking furiously</span><br><span class="pt">★ with O -ing = O가 ~하는 채로. 능동 관계라 현재분사 barking</span></div>
+<div class="gi"><span class="nm">◆ make + O + 동사원형 (사역)</span><br><span class="ex">▶ make anyone lose their nerve</span><br><span class="pt">★ make O V원형 = O가 ~하게 만들다. lose one’s nerve = 겁먹다, 용기를 잃다</span></div>
+</div>
+</div>
+<div class="snt">
+<div class="snum">⑤</div>
+<div class="enbox">Coming up with elaborate tales on short notice was her speciality.</div>
+<div class="slash"><span class="lab">직독직해</span>Coming up with elaborate tales / on short notice / was her speciality.</div>
+<div class="ko"><span class="lab">해석</span>정교한 이야기를 지어내는 것이 / 즉석에서 / 그녀의 특기였다.</div>
+<div class="gram">
+<div class="gi"><span class="nm">◆ 동명사구 주어 (단수 취급)</span><br><span class="ex">▶ Coming up with ... tales ... was her speciality</span><br><span class="pt">★ 동명사구 주어는 단수 취급 → 동사 was. ‘~하는 것’</span></div>
+<div class="gi"><span class="nm">◆ come up with (구동사)</span><br><span class="ex">▶ Coming up with elaborate tales</span><br><span class="pt">★ come up with = (생각·답 등을) 떠올리다, 지어내다</span></div>
+</div>
+</div>
+</div>
+<div class="panel" id="p3-t2">
+<div class="sec-h">③ 핵심단어 및 표현 (Key Words &amp; Expressions)</div>
+<div class="wtable">
+<div class="wrow"><div class="wc w-word"><b>grab</b></div><div class="wc w-mean">움켜잡다, 붙잡다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>wildly</b></div><div class="wc w-mean">마구, 격렬하게</div><div class="wc w-pos">adv.</div><div class="wc w-deriv">wild (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>driveway</b></div><div class="wc w-mean">(집 앞) 진입로</div><div class="wc w-pos">n.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>avoid</b></div><div class="wc w-mean">피하다</div><div class="wc w-pos">v.</div><div class="wc w-deriv">avoidance (n.), avoidable (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>crash into</b></div><div class="wc w-mean">~와 충돌하다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">crash (n./v.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>dash off</b></div><div class="wc w-mean">급히 떠나다, 후다닥 가다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>scared of</b></div><div class="wc w-mean">~을 무서워하는</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">scare (v.), scary (adj.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>cemetery</b></div><div class="wc w-mean">묘지, 공동묘지</div><div class="wc w-pos">n.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>a pack of</b></div><div class="wc w-mean">~의 무리, 떼</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>grave</b></div><div class="wc w-mean">무덤</div><div class="wc w-pos">n.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>furiously</b></div><div class="wc w-mean">사납게, 맹렬히</div><div class="wc w-pos">adv.</div><div class="wc w-deriv">furious (adj.), fury (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>lose one’s nerve</b></div><div class="wc w-mean">겁먹다, 용기를 잃다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">nerve (n.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>come up with</b></div><div class="wc w-mean">지어내다, 떠올리다</div><div class="wc w-pos">phr.</div><div class="wc w-deriv">—</div></div>
+<div class="wrow"><div class="wc w-word"><b>elaborate</b></div><div class="wc w-mean">정교한, 공들인</div><div class="wc w-pos">adj.</div><div class="wc w-deriv">elaborately (adv.)</div></div>
+<div class="wrow"><div class="wc w-word"><b>speciality</b></div><div class="wc w-mean">특기, 전문</div><div class="wc w-pos">n.</div><div class="wc w-deriv">special (adj.), specialize (v.)</div></div>
+</div>
+</div>
+<div class="panel" id="p3-t3">
+<div class="sec-h">④ 전문해석 (Translation)</div>
+<div class="transbox">프램튼은 우산과 모자를 마구 움켜잡았다. 집에서 달아나면서 그는 진입로와 정문을 거의 알아차리지도 못했다. 길을 따라 자전거를 타던 한 남자는 그와 부딪히지 않으려고 덤불 속으로 피해야 했다. “여보, 우리 왔소”라고 흰 코트를 입은 남자가 열린 창문으로 들어오며 말했다. “옷이 좀 진흙투성이가 됐지만 이제 거의 다 말랐소. 우리가 도착했을 때 방에서 막 뛰쳐나간 사람은 누구였소?” “너틀 씨라는 별난 남자였어요”라고 새플턴 부인이 말했다. “자기 병 이야기만 하다가 당신들이 도착하니까 인사도 사과도 없이 후다닥 달아났어요. 꼭 유령이라도 본 사람 같았다니까요.” “제 생각엔 개 때문이었어요”라고 조카가 침착하게 말했다. “자기가 개를 무서워한다고 제게 말했거든요. 한때 갠지스강 기슭 어딘가에서 들개 떼에게 묘지로 내몰려, 바로 머리 위에서 짐승들이 사납게 짖어 대는 새로 판 무덤 속에서 하룻밤을 보내야 했대요. 그 정도면 누구든 정신이 나갈 만하죠.” 즉석에서 정교한 이야기를 지어내는 것이 그녀의 특기였다.</div>
+</div>
+<div class="panel" id="p3-t4">
+<div class="sec-h">⑤ 주제와 요지 (Theme &amp; Main Idea)</div>
+<div class="tcard"><div class="tk">주제 (TOPIC)</div><div class="tv">공포에 질려 달아난 프램튼과, 그 모든 일이 조카가 지어낸 이야기였다는 반전</div></div>
+<div class="tcard"><div class="tk">요지 (MAIN IDEA)</div><div class="tv">공포에 질린 프램튼은 인사도 없이 집에서 도망치고, 멀쩡히 돌아온 가족 앞에서 조카는 그가 개를 무서워한다는 또 다른 즉석 이야기를 침착하게 지어낸다. 즉석에서 그럴듯한 이야기를 만들어 내는 것이 바로 그녀의 특기였다.</div></div>
+<div class="tcard"><div class="tk">구조 흐름 (STRUCTURE)</div><div class="flow">
+<div class="flowstep"><div class="flowcol"><div class="dot">1</div><div class="line"></div></div><div class="ftxt">도입: 프램튼이 공포에 질려 인사도 없이 집에서 달아남</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">2</div><div class="line"></div></div><div class="ftxt">전개: 멀쩡히 돌아온 남편이 도망친 남자가 누구냐고 물음</div></div>
+<div class="flowstep"><div class="flowcol"><div class="dot">3</div></div><div class="ftxt">반전: 조카가 ‘개 공포증’ 이야기를 즉석에서 지어내고, 그것이 그녀의 특기임이 밝혀짐</div></div>
+</div></div>
+</div>
+<div class="panel" id="p3-t5">
+<div class="sec-h">⑥ 변형문제 (Practice)</div>
+<div class="qz-note">▶ 각 선지를 클릭하면 정답/오답과 해설이 바로 표시됩니다. &#39;↺ 다시풀기&#39;로 초기화할 수 있어요.</div>
+<div class="qz" id="qz-3-0">
+<div class="qtype">주제 추론</div>
+<div class="qtext">1. 윗글의 주제로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,3,0)"><span class="ci">①</span><span class="ctx">들개의 위험성과 여행자 안전</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,3,0)"><span class="ci">②</span><span class="ctx">공포에 질려 달아난 손님과 조카의 즉석 거짓말이라는 반전</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,0)"><span class="ci">③</span><span class="ctx">사냥에서 돌아온 가족의 따뜻한 재회</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,0)"><span class="ci">④</span><span class="ctx">갠지스강 유역의 독특한 풍습</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,0)"><span class="ci">⑤</span><span class="ctx">건강 염려증을 극복하는 방법</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-3-0"><b>해설</b> &middot; 프램튼의 도주와, 모든 게 조카의 즉석 지어낸 이야기였다는 반전이 글의 핵심이다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(3,0)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-3-1">
+<div class="qtype">내용 불일치</div>
+<div class="qtext">2. 윗글의 내용과 일치하지 않는 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,3,1)"><span class="ci">①</span><span class="ctx">프램튼은 작별 인사 없이 집을 뛰쳐나갔다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,1)"><span class="ci">②</span><span class="ctx">흰 코트를 입은 남자는 창문으로 멀쩡히 들어왔다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,1)"><span class="ci">③</span><span class="ctx">조카는 프램튼이 개를 무서워한다고 말했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,3,1)"><span class="ci">④</span><span class="ctx">프램튼은 실제로 갠지스강에서 들개에게 쫓긴 적이 있다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,1)"><span class="ci">⑤</span><span class="ctx">즉석에서 이야기를 지어내는 것은 조카의 특기였다.</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-3-1"><b>해설</b> &middot; 갠지스강 들개 이야기는 조카가 즉석에서 꾸며 낸 것으로, 사실로 단정할 수 없다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(3,1)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-3-2">
+<div class="qtype">어법</div>
+<div class="qtext">3. 다음 중 어법상 틀린 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,3,2)"><span class="ci">①</span><span class="ctx">to avoid crashing into him</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,2)"><span class="ci">②</span><span class="ctx">the man ... coming in through the open window</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,2)"><span class="ci">③</span><span class="ctx">with the creatures barking furiously just above him</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,3,2)"><span class="ci">④</span><span class="ctx">make anyone to lose their nerve</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,2)"><span class="ci">⑤</span><span class="ctx">Coming up with elaborate tales was her speciality</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-3-2"><b>해설</b> &middot; 사역동사 make는 목적격보어로 동사원형을 취하므로 to lose → lose 가 옳다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(3,2)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-3-3">
+<div class="qtype">빈칸 추론</div>
+<div class="qtext">4. 빈칸에 들어갈 말로 가장 적절한 것은?
+
+The ending reveals that the niece’s frightening story was not true; making up clever stories was simply her _______.</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,3,3)"><span class="ci">①</span><span class="ctx">weakness</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,3,3)"><span class="ci">②</span><span class="ctx">speciality</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,3)"><span class="ci">③</span><span class="ctx">duty</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,3)"><span class="ci">④</span><span class="ctx">mistake</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,3)"><span class="ci">⑤</span><span class="ctx">fear</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-3-3"><b>해설</b> &middot; 마지막 문장에서 즉석에서 정교한 이야기를 지어내는 것이 그녀의 ‘특기(speciality)’라고 밝힌다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(3,3)">↺ 다시풀기</button></div>
+</div>
+<div class="qz" id="qz-3-4">
+<div class="qtype">함축 의미</div>
+<div class="qtext">5. 밑줄 친 It was like he had seen a ghost. 가 의미하는 바로 가장 적절한 것은?</div>
+<div class="choices">
+<div class="choice" data-c="0" onclick="pick(this,3,4)"><span class="ci">①</span><span class="ctx">프램튼이 실제로 유령을 목격했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="1" onclick="pick(this,3,4)"><span class="ci">②</span><span class="ctx">프램튼이 몹시 겁에 질린 모습으로 달아났다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,4)"><span class="ci">③</span><span class="ctx">프램튼이 가족을 반갑게 맞이했다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,4)"><span class="ci">④</span><span class="ctx">프램튼이 피곤해서 잠이 들었다.</span><span class="mark"></span></div>
+<div class="choice" data-c="0" onclick="pick(this,3,4)"><span class="ci">⑤</span><span class="ctx">프램튼이 농담을 하며 즐거워했다.</span><span class="mark"></span></div>
+</div>
+<div class="exp" id="exp-3-4"><b>해설</b> &middot; ‘유령을 본 것 같았다’는 그가 극도의 공포에 질려 황급히 도망쳤음을 비유한 표현이다.</div>
+<div class="qfoot"><button class="resetb" onclick="resetQ(3,4)">↺ 다시풀기</button></div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 1] 다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 쓰시오.</div>
+<div class="econd">조건: 본문에 쓰인 단어를 그대로 활용할 것.<br><br>Framton ran away as if he had seen a (A) ______, and the niece calmly made up another story about wild dogs. Coming up with elaborate tales on short notice was her (B) ______.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-3-0')">✨ 모범답안 보기</button>
+<div class="model" id="m-3-0"><div class="ml">모범답안</div>(A) ghost  (B) speciality</div>
+</div>
+<div class="essay">
+<div class="eq">[서술형 2] 이 작품의 마지막 문장이 전체 이야기에서 갖는 의미(반전)를 우리말로 서술하시오.</div>
+<div class="econd">조건: 본문 내용에 근거하여 한 문장으로 완성할 것.</div>
+<textarea placeholder="여기에 답안을 작성해 보세요..."></textarea>
+<button class="ansbtn" onclick="toggleModel('m-3-1')">✨ 모범답안 보기</button>
+<div class="model" id="m-3-1"><div class="ml">모범답안</div>앞서 들려준 무서운 비극 이야기 역시 조카가 즉석에서 꾸며 낸 것임을 드러내, 그녀가 그럴듯한 거짓 이야기를 지어내는 데 능한 인물임을 밝히는 반전 역할을 한다.</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+<script>
+function goPass(i){
+  var ps=document.getElementsByClassName('passage');
+  for(var a=0;a<ps.length;a++){ ps[a].classList.remove('on'); }
+  document.getElementById('pass'+i).classList.add('on');
+  var nb=document.getElementsByClassName('navbtn');
+  for(var b=0;b<nb.length;b++){ nb[b].classList.remove('on'); }
+  document.getElementById('nav'+i).classList.add('on');
+  window.scrollTo(0,0);
+}
+function showTab(pi,ti){
+  var t=5;
+  for(var a=0;a<6;a++){
+    var pn=document.getElementById('p'+pi+'-t'+a);
+    var tb=document.getElementById('tab-'+pi+'-'+a);
+    if(pn){ pn.classList.remove('on'); }
+    if(tb){ tb.classList.remove('on'); }
+  }
+  document.getElementById('p'+pi+'-t'+ti).classList.add('on');
+  document.getElementById('tab-'+pi+'-'+ti).classList.add('on');
+}
+function pick(el,pi,qi){
+  var box=document.getElementById('qz-'+pi+'-'+qi);
+  var chs=box.getElementsByClassName('choice');
+  for(var a=0;a<chs.length;a++){
+    chs[a].classList.add('locked');
+    chs[a].setAttribute('onclick','');
+  }
+  if(el.getAttribute('data-c')==='1'){
+    el.classList.add('correct');
+    el.getElementsByClassName('mark')[0].innerHTML='\u2713';
+  }else{
+    el.classList.add('wrong');
+    el.getElementsByClassName('mark')[0].innerHTML='\u2717';
+    for(var b=0;b<chs.length;b++){
+      if(chs[b].getAttribute('data-c')==='1'){
+        chs[b].classList.add('correct');
+        chs[b].getElementsByClassName('mark')[0].innerHTML='\u2713';
+      }
+    }
+  }
+  document.getElementById('exp-'+pi+'-'+qi).classList.add('show');
+}
+function resetQ(pi,qi){
+  var box=document.getElementById('qz-'+pi+'-'+qi);
+  var chs=box.getElementsByClassName('choice');
+  for(var a=0;a<chs.length;a++){
+    chs[a].classList.remove('correct','wrong','locked');
+    chs[a].getElementsByClassName('mark')[0].innerHTML='';
+    chs[a].setAttribute('onclick','pick(this,'+pi+','+qi+')');
+  }
+  document.getElementById('exp-'+pi+'-'+qi).classList.remove('show');
+}
+function toggleModel(id){
+  document.getElementById(id).classList.toggle('show');
+}
+</script>
+</body>
+</html>
